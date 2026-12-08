@@ -1,0 +1,21 @@
+/* corps agrandis et polices du thème : scripts/restyle_css.py */
+.letter-melody{display:inline-flex;align-items:center;gap:10px;min-height:64px;max-width:100%;margin:-6px 0;padding:6px 4px;border:0;border-radius:10px;background:transparent;color:var(--song-ink,#613f34);font:12px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;text-align:left;cursor:pointer}
+.letter-melody__art{display:block;flex:none;width:86px;height:64px;overflow:visible;color:var(--song-accent,#a65338)}
+.letter-melody__copy{display:block;max-width:140px;line-height:1.6}
+.letter-melody__staff{opacity:.2}
+.letter-melody__shape{transform-origin:44px 37px}
+.letter-melody__echo,.letter-melody__spark{opacity:0;transform-origin:center;transform-box:fill-box}
+.letter-melody:hover{background:var(--song-tint,#f1dfcc)}
+.letter-melody:focus-visible{outline:2px solid var(--song-accent,#a65338);outline-offset:5px}
+.letter-melody.is-playing .letter-melody__staff{animation:letter-melody-staff 4.2s ease both}
+.letter-melody.is-playing .letter-melody__shape{animation:letter-melody-lift 4.2s ease both}
+.letter-melody.is-playing .letter-melody__echo{animation:letter-melody-echo 4.2s ease both}
+.letter-melody.is-playing .letter-melody__spark{animation:letter-melody-spark 4.2s ease both}
+.letter-melody.is-finished .letter-melody__echo{opacity:.6;transform:translate(0,-2px)}
+@keyframes letter-melody-staff{0%,18%{opacity:.12}45%,72%{opacity:.3}100%{opacity:.2}}
+@keyframes letter-melody-lift{0%,16%{transform:translateY(0)}38%{transform:translateY(-3px)}65%,100%{transform:translateY(0)}}
+@keyframes letter-melody-echo{0%,54%{opacity:0;transform:translate(-11px,9px) scale(.6)}77%{opacity:.72;transform:translate(0,-4px) scale(1)}100%{opacity:.6;transform:translate(0,-2px) scale(1)}}
+@keyframes letter-melody-spark{0%,52%{opacity:0;transform:scale(.4)}67%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(.2)}}
+@media(max-width:600px){.letter-melody{gap:8px}.letter-melody__art{width:74px;height:56px}.letter-melody__copy{max-width:none}}
+@media(prefers-reduced-motion:reduce){.letter-melody *{animation:none!important;transition:none!important}.letter-melody__echo{opacity:.45;transform:none}.letter-melody__spark{display:none}}
+@media print{.letter-melody{display:none}}

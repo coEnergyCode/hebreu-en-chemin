@@ -1,0 +1,38 @@
+/* corps agrandis et polices du thème : scripts/restyle_css.py */
+.research-main{max-width:1180px;margin:auto;padding:30px 40px 65px}
+.research-breadcrumb{font-size:15px;color:var(--muted);line-height:1.8;margin:0 0 35px;display:flex;flex-wrap:wrap;gap:8px}
+.research-breadcrumb a{color:var(--region-ink);text-underline-offset:4px}
+.research-hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(200px,.7fr);align-items:center;gap:40px;margin-bottom:30px}
+.research-hero h1{font-size:clamp(36px,4.6vw,57px);line-height:1.12;margin:14px 0 22px;letter-spacing:-1px}
+.research-hero p{font-size:18px;line-height:1.85;max-width:710px;color:#536862}
+.research-hero img{width:100%;height:215px;object-fit:cover;border-radius:90px 90px 12px 12px;border:1px solid var(--region-line)}
+.research-method{border-left:3px solid var(--green);padding:15px 23px;background:var(--green-light);border-radius:0 8px 8px 0;margin:0 0 32px}
+.research-method h2{font-family:inherit;font-size:17.5px;color:var(--green);margin:0 0 9px}
+.research-method p{font-size:16px;line-height:1.85;margin:6px 0;color:#405f54;max-width:950px}
+.research-layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(230px,.85fr);gap:28px;align-items:start}
+.research-sheet{--muted:#556966;border:1px solid #bcd1c3;border-radius:14px;background:var(--green-light);padding:29px 32px}
+.research-sheet-heading{border-bottom:1px solid #dce4da;padding-bottom:20px}
+.research-sheet-heading h2{font-size:35px;line-height:1.25;margin:11px 0}
+.research-sheet-heading p{font-size:16px;line-height:1.8;color:var(--muted);margin:0}
+.research-question{margin:26px 0 30px}
+.research-question label{display:flex;gap:11px;align-items:center;font-size:18px;font-weight:600;color:var(--green);line-height:1.5}
+.research-number{font-size:13px;border:1px solid #bed0c3;border-radius:50%;width:29px;height:29px;display:grid;place-items:center;flex:none}
+.research-question p{font-size:16px;line-height:1.8;color:#5a6f64;margin:11px 0}
+.research-question textarea{display:block;width:100%;min-height:95px;resize:vertical;padding:12px 14px;border:1px solid #b8cbbf;border-radius:7px;background:#fcfdf9;font:16px/1.8 Arial,Hebrew,sans-serif;color:var(--ink);unicode-bidi:plaintext}
+.research-question textarea:focus{outline:2px solid var(--green);outline-offset:2px}
+.research-save{display:flex;flex-direction:column;align-items:flex-start;gap:9px;border-top:1px solid #dce4da;padding-top:21px}
+.research-save button{background:var(--green);color:white;font-family:inherit;font-size:15px;font-weight:600;line-height:1.6;border:0;border-radius:7px;padding:12px 19px;min-height:44px;cursor:pointer}
+.research-save button:hover{background:#245c58}
+.research-save p{font-size:14px;line-height:1.8;color:var(--muted);margin:0}
+.research-aside section{padding:20px 0;border-bottom:1px solid var(--region-line)}
+.research-aside section:first-child{padding-top:7px}
+.research-aside h2{font-size:26px;line-height:1.3;margin:12px 0}
+.research-aside p{font-size:16px;line-height:1.85;color:#5a6b62;margin:0}
+.research-checklist label{display:flex;align-items:flex-start;gap:11px;font-size:15px;line-height:1.8;color:#455f51;margin:17px 0;cursor:pointer}
+.research-checklist input{width:18px;height:18px;flex:none;margin-top:3px;accent-color:var(--green)}
+.research-pdf,.research-return{display:inline-flex;align-items:center;min-height:44px;color:var(--green);font-size:15px;text-underline-offset:4px;line-height:1.7;margin-top:20px}
+.research-return{margin-top:29px}
+.research-nojs{max-width:1100px;margin:20px auto;padding:20px;font-size:16px}
+.research-page .footer{max-width:1180px;margin:auto}
+@media(max-width:850px){.research-layout{grid-template-columns:1fr}.research-aside{display:grid;grid-template-columns:1fr 1fr;gap:10px 25px}.research-aside section:first-child{padding-top:20px}.research-checklist{grid-column:1/-1}.research-hero{gap:23px;grid-template-columns:minmax(0,1.7fr) minmax(145px,.7fr)}.research-hero img{height:170px}}
+@media(max-width:550px){.research-main{padding:24px 20px 40px}.research-breadcrumb{margin-bottom:24px;font-size:14px}.research-hero{display:block}.research-hero img{display:none}.research-hero h1{font-size:44px}.research-hero p{font-size:17px}.research-method{padding:14px 17px}.research-method p{font-size:15px}.research-sheet{padding:24px 19px}.research-sheet-heading h2{font-size:31px}.research-aside{display:block}.research-question label{font-size:17.5px}.research-save button{width:100%}.research-pdf{font-size:15px}}

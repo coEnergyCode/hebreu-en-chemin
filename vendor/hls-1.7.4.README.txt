@@ -1,0 +1,10 @@
+HLS.js 1.7.4
+Official project: https://github.com/video-dev/hls.js
+Package: https://registry.npmjs.org/hls.js/-/hls.js-1.7.4.tgz
+License: Apache-2.0 (see hls-1.7.4.LICENSE)
+
+The minified UMD build and its worker are unmodified files from the pinned
+official npm package. All player code is hosted by this Site.
+
+Verified npm package integrity:
+sha512-3GlxGdPvT2YHvQYOt+yOzT/DEior/qJVNIylHA77kgeoBTdQQqi70GwefNEUmHQeNGyjC8U62+bruqW/Tpm+tg==

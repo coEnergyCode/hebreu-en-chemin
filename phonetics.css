@@ -1,0 +1,42 @@
+/* corps agrandis et polices du thème : scripts/restyle_css.py */
+/* Shared reading convention: every Latin transcription uses the same italic face. */
+@font-face {
+  font-family: CoursePhonetic;
+  src: url("assets/fonts/NotoSerif-Italic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: CoursePhonetic;
+  src: url("assets/fonts/NotoSerif-BoldItalic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
+:root { --font-phonetic: CoursePhonetic, Georgia, serif; }
+.phonetic,
+.phonetic-inline,
+.culture-phonetic,
+.song-title-phonetic,
+.song-phonetic,
+.song-menu-phonetic,
+.bulk-writing input.phonetic-input {
+  font-family: var(--font-phonetic);
+  font-style: italic;
+  text-transform: none;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.phonetic-inline { color: inherit; }
+.song-phonetic::before {
+  font-family:var(--font-body);
+  font-style: normal;
+}
+@media (max-width: 900px) {
+  .bulk-lesson .reading-help.phonetic-help {
+    display: block;
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+}

@@ -1,0 +1,398 @@
+/* Hébreu en chemin — thème « carnet de voyage ».
+   Chargée en dernier sur toutes les pages (scripts/site_navigation.py).
+   Trois lumières pour trois étapes ; les volets gardent leurs couleurs :
+   Apprendre en bleu, Pratiquer en vert, Découvrir en ocre. */
+@font-face{font-family:Bellefair;font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/Bellefair-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Bellefair;font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/Bellefair-latin-ext.woff2) format("woff2");unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Assistant;font-style:normal;font-weight:200 800;font-display:swap;src:url(assets/fonts/Assistant-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Assistant;font-style:normal;font-weight:200 800;font-display:swap;src:url(assets/fonts/Assistant-latin-ext.woff2) format("woff2");unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Frank Ruhl Libre';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/FrankRuhlLibre-hebrew-500.woff2) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+
+:root{
+  --font-display:Bellefair,"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --font-body:Assistant,"Segoe UI",system-ui,-apple-system,sans-serif;
+  --paper:#f2efe8;--white:#fffdf8;--ink:#17242b;--text:#26343b;--muted:#4c5a61;--line:#d6d2c6;
+  --blue:#1d4e89;--blue-light:#e9f1f9;--green:#1b6a52;--green-light:#e5f2ea;--ochre:#96490f;--ochre-light:#fbefdf;
+  --gold:#c98f1d;--radius:18px;--lift:0 22px 44px -28px rgba(23,36,43,.45);
+}
+/* Ambiances : pierre et gris ; désert, sel et mer ; collines et verdure. */
+body[data-region="jerusalem"],.journey-card[data-course-group="jerusalem"],.course-panel[data-course-panel="jerusalem"]{
+  --region-page:#eceae5;--region-surface:#fbfaf7;--region-tint:#dedcd4;--region-ink:#27373d;--region-accent:#4f6b5b;--region-muted:#4b5856;--region-line:#c8cbc3;
+  --region-swatch-one:#e2cfaa;--region-swatch-two:#7f917f;--region-swatch-three:#3d5a49}
+body[data-region="mer-morte"],.journey-card[data-course-group="mer-morte"],.course-panel[data-course-panel="mer-morte"]{
+  --region-page:#f6eddc;--region-surface:#fffaf0;--region-tint:#efdfc3;--region-ink:#2b4146;--region-accent:#17757e;--region-muted:#5c5142;--region-line:#dcc9a6;
+  --region-swatch-one:#e3b17a;--region-swatch-two:#fbf7ee;--region-swatch-three:#1f8f98}
+body[data-region="nord"],.journey-card[data-course-group="nord"],.course-panel[data-course-panel="nord"]{
+  --region-page:#e9f1e3;--region-surface:#f8fcf3;--region-tint:#d8e7cd;--region-ink:#24443a;--region-accent:#357044;--region-muted:#485a48;--region-line:#c0d2b4;
+  --region-swatch-one:#86ad6a;--region-swatch-two:#3d85b6;--region-swatch-three:#f7f5ee}
+
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);font-size:18px;line-height:1.6;color:var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2{font-family:var(--font-display);font-weight:400;color:var(--ink);letter-spacing:0}
+h3,h4{font-family:var(--font-body);font-weight:700;color:var(--ink)}
+p{text-wrap:pretty}h1,h2,h3{text-wrap:balance}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+::selection{background:#f3d99a;color:var(--ink)}
+small,.eyebrow,.catalog-kicker{letter-spacing:.01em}
+.eyebrow,.catalog-kicker,.infos-card-label,.lesson-code{text-transform:none;letter-spacing:.01em;font-weight:700;font-size:15px}
+
+/* En-tête et navigation */
+.header{padding-block:18px}
+.header .brand{font-size:19px;line-height:1.1}
+.header .brand-symbol{font-size:34px;width:54px;height:54px;border-radius:16px;background:var(--ink);color:#fffdf8;border:0;display:grid;place-items:center}
+.header-caption{font-size:16px;color:var(--text)}.header-caption span{font-size:15px;color:var(--muted)}
+.header .download{font-size:16px;font-weight:700;padding:11px 20px;border:1.5px solid var(--ink);border-radius:999px;color:var(--ink);background:transparent}
+.header .download:hover{background:var(--ink);color:#fffdf8}
+.site-sections{gap:6px 28px;border-bottom:1px solid var(--line)}
+.site-sections a{font-size:18px;font-weight:600;color:var(--text);opacity:1;padding:14px 2px}
+.site-sections a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--gold);border-bottom-color:transparent}
+.site-sections a:hover{color:var(--ink);box-shadow:inset 0 -3px 0 var(--line)}
+
+/* Boutons */
+.primary,a.primary,button.primary{font-family:var(--font-body);font-size:17px;font-weight:700;border-radius:999px;padding:13px 24px;background:var(--ink);color:#fffdf8;border:0}
+.primary:hover{background:#0c161b}
+.secondary-link{font-size:16px;color:var(--text);text-underline-offset:4px}
+
+/* Accueil : le titre, le panorama, les trois étapes de droite à gauche */
+.catalog-hero{padding-top:52px;padding-bottom:0}
+.catalog-heading{align-items:end;gap:48px}
+.catalog-hero h1{font-size:clamp(46px,6.4vw,96px);line-height:.98;letter-spacing:-.012em;color:var(--ink)}
+.project-intro{font-size:18px;line-height:1.6;color:var(--text);max-width:46ch;padding-left:22px;border-left:2px solid var(--gold)}
+.catalog-intro{font-size:clamp(20px,1.7vw,24px);line-height:1.5;color:var(--text);max-width:58ch;margin-top:26px}
+.catalog-legend{font-size:16px;gap:10px 18px;color:var(--text)}.catalog-legend strong{font-size:16px;color:var(--ink)}
+.catalog-legend span{font-size:16px;font-weight:700}
+.catalog-tools{gap:14px 20px}.catalog-pack{font-size:16px;font-weight:700;padding:12px 20px;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);background:transparent}
+.catalog-pack:hover{background:var(--ink);color:#fffdf8}.catalog-source-count{font-size:16px;color:var(--muted)}
+.hero-panorama{margin:44px calc(50% - 50vw) 0;position:relative}
+.hero-panorama img{display:block;width:100%;height:clamp(240px,25vw,460px);object-fit:cover;object-position:center bottom}
+.hero-panorama figcaption{position:absolute;top:14px;right:max(24px,calc(50vw - 610px));font-size:15px;font-weight:600;color:var(--ink);background:rgba(255,253,248,.86);padding:6px 14px;border-radius:999px}
+.journey-grid{direction:rtl;gap:22px;margin-top:-58px;position:relative;z-index:1}
+.journey-card,.journey-card[data-course-group]{direction:ltr;border-radius:22px;border:0;background:var(--region-surface);box-shadow:var(--lift);overflow:hidden;padding-bottom:22px;transition:transform .18s ease,box-shadow .18s ease}
+.journey-card[data-course-group]:hover{transform:translateY(-4px);box-shadow:0 30px 50px -28px rgba(23,36,43,.55)}
+.journey-art{height:auto;aspect-ratio:16/9;border-radius:0;margin:0 0 18px}.journey-art img{width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.journey-card[data-course-group] .journey-number{top:14px;left:14px;right:auto;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fffdf8;font-family:var(--font-display);font-size:24px;display:grid;place-items:center;border:3px solid #fffdf8}
+.journey-card[data-course-group] h2{font-size:clamp(26px,2.4vw,34px);line-height:1.08;color:var(--ink);padding-inline:22px}
+.journey-card[data-course-group] .journey-theme{font-size:18px;font-weight:700;color:var(--region-accent);padding-inline:22px}
+.journey-card[data-course-group] .journey-places{font-size:16px;color:var(--region-muted);padding-inline:22px}
+.journey-atmosphere{font-family:var(--font-phonetic);font-size:18px;color:var(--region-ink);padding-inline:22px}
+.journey-card[data-course-group] .journey-status{font-size:15px;color:var(--region-muted);padding-inline:22px;border-top-color:var(--region-line)}
+
+/* Étapes sur l'accueil */
+.course-panel[data-course-panel]{border-radius:28px;border:0;background:var(--region-page);padding:clamp(22px,3vw,44px)}
+.course-panel[data-course-panel] .course-heading-copy h2{font-size:clamp(34px,4vw,58px);line-height:1.02}
+.course-heading-copy p,.course-heading-copy .course-places{font-size:18px}
+.course-panel[data-course-panel] .course-objective{font-size:18px}
+.course-landscape{border-radius:22px;overflow:hidden;box-shadow:var(--lift)}.course-landscape img{display:block;width:100%;height:100%;object-fit:cover}
+.region-sensory{font-family:var(--font-phonetic);font-size:18px;color:var(--region-ink)}
+.course-section-links a{font-size:16px;font-weight:700;border-radius:999px;padding:10px 18px}
+.course-section-title{font-size:22px}
+.course-panel[data-course-panel] .topic-card{border-radius:20px;border:0;background:var(--region-surface);box-shadow:0 1px 0 var(--region-line)}
+.topic-title{font-size:24px;font-family:var(--font-display);font-weight:400}.topic-description{font-size:17px;color:var(--region-muted)}
+.course-panel[data-course-panel] .topic-number{font-family:var(--font-display);font-size:20px;color:var(--region-accent);background:transparent;border:1.5px solid var(--region-line)}
+.course-panel[data-course-panel] .lesson-ready,.course-panel[data-course-panel] .activity-ready{border-radius:16px;background:var(--region-page);border:0}
+.lesson-ready h4,.activity-ready h4{font-family:var(--font-display);font-weight:400;font-size:clamp(22px,2vw,27px);line-height:1.2;color:var(--ink)}
+.course-panel[data-course-panel] .lesson-code{color:var(--region-accent)}
+.course-panel[data-course-panel] .lesson-description{font-size:17px;color:var(--region-muted)}
+.culture-capsule{border-radius:16px}.culture-capsule summary{font-size:18px}.culture-capsule p{font-size:18px;line-height:1.65;max-width:68ch}
+.capsule-invite{font-size:15px;color:var(--ochre)}
+
+/* Origine du projet et soutiens */
+.project-history h2{font-size:clamp(34px,4vw,56px);line-height:1.02}
+.project-history p{font-size:18px;line-height:1.7;max-width:64ch}.project-history h3{font-size:22px}
+.project-supports{border:0;border-top:2px solid var(--gold);border-radius:0;background:transparent;padding:26px 0 8px;display:grid;justify-items:center;gap:18px}
+.project-supports>strong{font-family:var(--font-display);font-weight:400;font-size:26px;color:var(--ink);letter-spacing:0;text-transform:none}
+.project-supports>div{display:flex;flex-wrap:wrap;gap:20px;justify-content:center}
+.project-supports .supporter-logo-link{display:grid;grid-template-columns:auto;justify-items:center;gap:12px;width:min(300px,82vw);padding:22px 24px;background:#fff;border:1px solid var(--line);border-radius:18px;text-decoration:none}
+.supporter-logo-link img,.supporter-logo-portrait img,.supporter-logo-landscape img{height:84px;width:auto;max-width:100%;object-fit:contain}
+.supporter-logo-link span{font-size:16px;font-weight:700;color:var(--ink);text-align:center}
+
+/* Fiche : bandeau de l'étape, titre, volets */
+.lesson-breadcrumb{font-size:15px}
+.region-ribbon{position:relative;display:block;height:clamp(170px,19vw,260px);border-radius:24px;overflow:hidden;border:0;box-shadow:var(--lift);background:var(--region-tint)}
+.region-ribbon>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 72%;max-width:none}
+.region-ribbon-copy{position:absolute;left:16px;bottom:16px;background:rgba(255,253,248,.93);padding:12px 20px 14px;border-radius:16px;max-width:min(460px,calc(100% - 32px))}
+.region-ribbon-copy h2{font-size:clamp(24px,2.4vw,32px);line-height:1.1;margin:2px 0}
+.region-ribbon-copy p{font-size:16px;margin:0;color:var(--region-ink)}.region-ribbon-copy p:last-child{font-family:var(--font-phonetic);font-size:17px}
+.fiche-heading h1,.lesson-page h1{font-size:clamp(38px,5vw,70px);line-height:1.02;letter-spacing:-.008em}
+.fiche-heading p{font-size:20px;color:var(--text)}
+.fiche-objective{border-left:3px solid var(--gold)}.fiche-objective p{font-size:18px;color:var(--text)}
+.back-to-course{font-size:16px}.fiche-route a{font-size:16px}.fiche-route small{font-size:13px}
+.progress-box p{font-size:16px}.progress-box small{font-size:14px;color:var(--muted)}
+.progress-dots i{height:8px;border-radius:99px}
+.reading-help summary{font-size:16px}.reading-help p,.reading-help li{font-size:16px}
+.tabs button{border-radius:18px 18px 0 0;padding:16px 20px 18px;font-size:22px;font-weight:700}
+.tabs .tab-index{font-size:14px;font-weight:700}.tabs .tab-desc{font-size:15px;font-weight:500}
+.tabs button.active{background:var(--volet-ink);color:#fffdf8;border-color:var(--volet-ink)}
+.tabs button.active .tab-index,.tabs button.active .tab-desc{color:#fffdf8;opacity:.92}
+.lesson-page .panel{border-radius:0 0 24px 24px;padding:clamp(22px,3vw,40px)}
+.section-heading h2,.discovery-title{font-size:clamp(30px,3.4vw,46px);line-height:1.06}
+.fiche-rule p,.panel .intro{font-size:20px;line-height:1.6;max-width:68ch}
+.rule-nuance{font-size:17px;border-left:3px solid var(--volet-ink);background:rgba(255,255,255,.6);border-radius:0 12px 12px 0}
+.toggle span{font-size:15px}
+.key-rule{border:2px solid var(--blue);border-radius:22px;background:#fff;padding:26px 28px;box-shadow:var(--lift)}
+.key-rule h3{font-size:16px;color:var(--blue);letter-spacing:.01em;text-transform:none}
+.final-letter-pairs li{border-radius:16px;background:var(--blue-light);border:0;padding:16px 10px}
+.final-letter-pairs .he{font-size:clamp(34px,3.6vw,52px)}.final-letter-arrow{color:var(--blue);font-size:22px}
+.block-heading h3{font-size:22px}.block-heading span{font-family:var(--font-display);font-size:18px}
+.example-card{border-radius:20px;border:0;background:#fff;box-shadow:0 1px 0 var(--line),var(--lift);padding:26px 18px 20px}
+.example-word,.letter-face{font-size:clamp(46px,5vw,68px);line-height:1.25;color:var(--blue)}
+.example-card .phonetic,.letter-card .phonetic{font-size:20px;color:var(--text)}
+.example-translation,.letter-card strong{font-size:19px;color:var(--ink)}
+.example-note,.letter-card p{font-size:16px;line-height:1.55;color:var(--muted)}
+.example-index{font-size:13px;color:var(--muted)}
+.example-listen{font-size:15px;font-weight:700;border-radius:999px;padding:8px 16px;border:1.5px solid var(--blue);color:var(--blue);background:transparent}
+.example-listen:disabled{border-color:var(--line);color:var(--muted)}
+.audio-note{font-size:15px;color:var(--muted)}
+.next-step p{font-size:17px}
+.practice-modes button{font-size:17px;font-weight:700;border-radius:999px;padding:11px 20px}
+.bulk-quiz h3{font-size:clamp(22px,2.2vw,28px);line-height:1.25}.question-count{font-size:14px;letter-spacing:.02em}
+.bulk-option{min-height:60px;border-radius:16px;font-size:19px;padding:12px 18px}.bulk-option-text{font-size:19px}.bulk-option .he{font-size:28px}
+.bulk-option-letter{font-size:15px;font-weight:700}
+.answer-feedback{font-size:18px;line-height:1.55}.answer-feedback .he{font-size:1.25em}
+.bulk-writing h3{font-size:20px}.bulk-writing label{font-size:15px}.bulk-writing input{font-size:26px;min-height:58px;border-radius:14px}
+.writing-actions button{font-size:16px;font-weight:700;border-radius:999px;padding:10px 18px}
+.keyboard-keys button{font-size:24px;min-width:46px;min-height:46px;border-radius:12px}.keyboard-keys .key-action{font-size:15px}
+.practice-summary{font-size:16px}
+.situation{margin-top:22px;padding:20px 24px;border-radius:18px;background:#fff;border-left:5px solid var(--green)}
+.situation h3{margin:0 0 6px;font-size:16px;color:var(--green)}.situation p{margin:0;font-size:19px;line-height:1.6;max-width:66ch}.situation .he{font-size:1.3em}
+.discovery-landscape{border-radius:22px;overflow:hidden;box-shadow:var(--lift)}.discovery-landscape img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover}
+.discovery-prose p{font-size:20px;line-height:1.75;max-width:64ch}
+.culture-sources h3{font-size:16px;color:var(--ochre)}.culture-sources a{font-size:16px}.culture-reminder{font-size:15px;color:var(--muted)}.more-culture{font-size:16px;font-weight:700;color:var(--ochre)}
+.lesson-provenance summary{font-size:16px}.lesson-provenance p,.lesson-provenance li,.lesson-provenance a{font-size:15px}
+
+/* Pied de page */
+.footer{font-size:16px}.footer p{font-size:15px;color:var(--muted)}.footer a{font-size:16px}
+.site-about [role="tab"],.site-about-tabs button{font-size:16px;font-weight:700}
+.site-about-panel h2{font-size:clamp(28px,3vw,40px)}.site-about-panel p{font-size:17px;line-height:1.7;max-width:70ch}
+.site-about-panel a{font-size:16px}
+
+/* Calendrier : jour sans cours */
+.infos-badge-closed,.infos-day-event-closed{background:#ecebe6;color:#3f4a4f;border-color:#c9c8c0}
+.infos-session-closed{border-left-color:#8a8f8c}
+
+@media (max-width:900px){
+  .hero-panorama img{height:230px;object-position:right bottom}
+  .hero-panorama figcaption{right:16px;left:16px;text-align:center;top:auto;bottom:-46px;background:transparent}
+  .journey-grid{direction:ltr;margin-top:64px}
+  .project-intro{border-left:0;border-top:2px solid var(--gold);padding:16px 0 0}
+  .tabs button{font-size:18px;padding:12px 10px 14px}.tabs .tab-desc{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.journey-card{transition:none}}
+@media print{.hero-panorama{display:none}}
+
+/* Ajustements de priorité face aux feuilles d'origine */
+.lesson-page .region-ribbon>img{height:100%!important;width:100%!important}
+.lesson-page .lesson-main .tabs button.active{background:var(--volet-ink)!important;color:#fffdf8;border-color:var(--volet-ink)}
+.lesson-page .lesson-main .tabs button.active:before{display:none}
+.lesson-page .lesson-main .tabs button:not(.active){background:var(--volet-surface);color:var(--volet-ink)}
+.lesson-page .lesson-main .tabs button:not(.active):hover{background:#fff}
+@media (min-width:901px){
+  .journey-grid{margin-top:26px}
+  .journey-grid .journey-art{display:none}
+  .journey-card[data-course-group]{padding-top:26px}
+  .journey-card[data-course-group] .journey-number{position:static;margin:0 22px 14px;border:0}
+  .journey-card[data-course-group][aria-current="location"]{outline:3px solid var(--region-accent);outline-offset:0}
+}
+.sidebar .eyebrow{font-size:15px}.progress-box #storage-note{font-size:14px;line-height:1.4}
+
+/* Le titre flotte dans le ciel du panorama : le fond de page se fond dans les trois ciels. */
+.hero-panorama::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:min(600px,74vh);z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,#6fa9d6 0%,#7fc3d1 50%,#aebfd0 100%);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.16) 38%,#000 100%);mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.16) 38%,#000 100%)}
+.catalog-hero{position:relative;z-index:0;background:transparent}
+/* Les fiches d'un thème côte à côte */
+@media (min-width:1000px){
+  .topic-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+  .topic-content>.topic-title,.topic-content>.topic-description,.topic-content>.planned-lessons,.topic-content>:not(.lesson-ready):not(.activity-ready){grid-column:1/-1}
+  .topic-content>.lesson-ready,.topic-content>.activity-ready{margin:0;display:flex;flex-direction:column}
+  .topic-content>.lesson-ready .lesson-actions,.topic-content>.activity-ready .lesson-actions{margin-top:auto;padding-top:12px}
+  .topic-content>.lesson-ready:only-of-type,.topic-content>.activity-ready:only-of-type{grid-column:1/-1}
+}
+.site-about .about-copy p{font-size:17px;line-height:1.7;max-width:72ch;color:var(--text)}
+.site-about .about-label{font-size:15px;color:var(--muted)}
+.site-about .about-links a,.site-about-panel a{font-size:16px}
+.site-about .about-portrait{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:var(--lift)}
+
+/* Contrastes : les teintes secondaires des pages annexes sont assombries (au moins 4,5:1). */
+.voyages-page{--travel-accent:#4d5a45;--travel-muted:#47534e}
+.songs-page{--song-muted:#5f4a40}
+.songs-page[data-mood="calm"]{--song-muted:#3f5560}
+.infos-page{--infos-accent:#3f574c;--infos-muted:#44564e}
+.song-language-note{color:#5f5366}
+.sidebar .eyebrow,.progress-box .eyebrow,.voyages-page .eyebrow,.infos-card-label{color:var(--text)}
+.lesson-page a[href^="index.html#"],.research-page a[href^="index.html#"],.footer a,footer a{color:var(--ink)}
+.capsule-sources strong{color:var(--ochre)}
+.project-history a,.project-supports a{color:var(--ink)}
+.voyages-page figcaption{color:#47534e}
+.lesson-page .fiche-route small,.lesson-page .route-number,.lesson-page .fiche-route span{color:var(--muted)}
+.lesson-page .fiche-route a{color:var(--ink)}
+.travel-pause-copy p,.travel-section-heading p{color:#3d4a45}
+/* GN-01, page d'origine : mêmes exigences de contraste */
+.lesson-page:not(.bulk-lesson) small{color:var(--text)}
+.lesson-page:not(.bulk-lesson) .route a,.lesson-page:not(.bulk-lesson) .route span:not(.route-number),.lesson-page:not(.bulk-lesson) .route bdi{color:var(--ink)}
+.hero-art span:not(.he):not(.ending-letter):not(.pair-arrow):not(.art-star),.hero-art strong{color:var(--ink)}
+.course-theme{color:var(--ink)}
+/* La découverte se lit dans la police de texte, pas dans la police de titre. */
+.discovery-prose p,.culture-story p{font-family:var(--font-body);font-size:19px;line-height:1.75;max-width:66ch}
+.discovery-prose .he,.culture-capsule .he{font-size:1.2em}
+.course-panel[data-course-panel] .course-theme{color:var(--ink)}
+
+/* Voyages : programme du futur voyage (le Nord) */
+.travel-future{max-width:1160px;width:calc(100% - 80px);margin:56px auto 0;padding:clamp(24px,3.4vw,48px);border-radius:28px;background:#e9f1e3;color:#24443a}
+.travel-future-copy{max-width:70ch}.travel-future-copy .eyebrow{color:#357044;font-size:15px;font-weight:700}
+.travel-future h2{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,4vw,56px);line-height:1.04;margin:6px 0 16px;color:#17242b}
+.travel-future-copy p{font-size:19px;line-height:1.65;color:#26343b;margin:0 0 12px}
+.travel-future-days{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.travel-future-days>li{background:#f8fcf3;border-radius:18px;padding:20px 22px}
+.travel-future-days h3{display:flex;align-items:center;gap:12px;margin:0 0 10px;font-family:var(--font-display);font-weight:400;font-size:24px;line-height:1.15;color:#17242b}
+.travel-future-days h3 span{flex:none;width:36px;height:36px;border-radius:50%;background:#17242b;color:#fffdf8;display:grid;place-items:center;font-size:19px}
+.travel-future-days ul{margin:0;padding-left:20px}.travel-future-days ul li{font-size:17px;line-height:1.5;color:#26343b;margin:0 0 6px}
+@media (max-width:760px){.travel-future{width:calc(100% - 32px);margin-top:36px}}
+
+/* Frise « Écritures comme traces de l'Histoire » : un chemin en pointillé, comme sur le panorama. */
+.traces-main{max-width:1000px;width:calc(100% - 64px);margin:0 auto;padding:44px 0 70px}
+.traces-heading h1{font-size:clamp(40px,5.6vw,78px);line-height:1;margin:8px 0 18px}
+.traces-heading p{font-size:21px;line-height:1.55;max-width:56ch;color:var(--text)}
+.traces{list-style:none;margin:46px 0 0;padding:0;position:relative}
+.traces::before{content:"";position:absolute;left:21px;top:10px;bottom:10px;border-left:3px dotted var(--region-accent)}
+.trace{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px 24px;padding:0 0 44px}
+.trace-illustrated{grid-template-columns:44px minmax(0,1fr) minmax(200px,300px)}
+.trace-number{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fffdf8;display:grid;place-items:center;font-family:var(--font-display);font-size:22px;position:relative;z-index:1;border:4px solid var(--region-page)}
+.trace-when{margin:8px 0 2px;font-size:16px;font-weight:700;color:var(--region-accent)}
+.trace h2{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:0 0 10px}
+.trace-body p{font-size:19px;line-height:1.7;max-width:62ch;margin:0 0 10px}
+.trace-hebrew .he{font-size:34px;color:var(--blue)}
+.trace figure{margin:8px 0 0}.trace figure img{display:block;width:100%;border-radius:16px;box-shadow:var(--lift)}
+.traces-credit{font-size:15px;color:var(--muted);margin-top:8px}
+@media (max-width:760px){.traces-main{width:calc(100% - 32px)}.trace,.trace-illustrated{grid-template-columns:44px minmax(0,1fr)}.trace figure{grid-column:2}}
+
+/* Jeu de mémoire (Pratiquer) */
+.memory-mode h3{font-size:22px;margin:0 0 4px}.memory-help{font-size:17px;color:var(--text);margin:0 0 16px}
+.memory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:760px}
+.memory-card{aspect-ratio:4/3;border-radius:16px;border:2px solid #b9d5c5;background:repeating-linear-gradient(135deg,#1b6a52 0 10px,#22795e 10px 20px);cursor:pointer;display:grid;place-items:center;padding:6px;font-size:18px;color:var(--ink);transition:transform .12s ease}
+.memory-card:hover:not(.is-open){transform:translateY(-2px)}
+.memory-card.is-open{background:#fff;cursor:default}.memory-card .he{font-size:clamp(24px,3.4vw,38px);color:var(--blue)}.memory-card .phonetic-inline{font-size:clamp(15px,1.7vw,19px)}
+.memory-card.is-found{border-color:var(--green);background:#eef7f1}
+.memory-status{font-size:18px;min-height:1.6em;margin:14px 0 0}
+@media (max-width:640px){.memory-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
+@media (prefers-reduced-motion:reduce){.memory-card{transition:none}}
+.memory-mode .memory-status{font-size:18px;color:var(--ink)}.memory-mode .memory-help{font-size:17px}
+.memory-mode button.secondary{margin-top:10px;font-size:16px;font-weight:700;border-radius:999px;padding:10px 20px;border:1.5px solid var(--green);background:#fff;color:var(--green);cursor:pointer}
+.songs-epigraph{margin:22px 0 0;padding:0 0 0 20px;border-left:3px solid var(--song-accent,#a65338);max-width:44ch}
+.songs-epigraph p{font-family:var(--font-display);font-size:clamp(24px,2.6vw,34px);line-height:1.2;color:var(--song-ink,#613f34);margin:0 0 8px}
+.songs-epigraph .songs-epigraph-credit{display:block;font-style:normal;font-size:15px;line-height:1.4;color:var(--song-muted,#5f4a40)}
+
+/* Ateliers repris du Moodle : tri par genre et par nombre, phrases à compléter. */
+.atelier-mode .atelier-help{font-size:17px;line-height:1.5;color:var(--text);margin:-4px 0 14px;max-width:60ch}
+.atelier-mode .question-hebrew{display:block;margin:6px 0 10px}
+.atelier-mode .atelier-word{font-size:clamp(46px,7vw,76px);line-height:1.2;color:var(--blue)}
+.atelier-mode .atelier-translation{font-size:18px;line-height:1.5;color:var(--ink);margin:0 0 16px}
+.atelier-mode .answer-feedback p{margin:0 0 6px}
+.atelier-credit{font-size:15px;line-height:1.5;color:var(--text);margin:14px 0 0;max-width:70ch}
+
+/* Voyages : liens vers les découvertes du parcours, et le mot de Michaël Cohen. */
+.travel-reads{margin:14px 0 0;padding-top:12px;border-top:1px solid #cfdcc6;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.travel-reads span{flex-basis:100%;font-size:15px;font-weight:700;color:#357044}
+.travel-reads a,.travel-road a{font-size:16px;line-height:1.3;padding:8px 14px;border-radius:999px;background:#fff;border:1.5px solid #b9d5c5;color:#17242b;text-decoration:none}
+.travel-reads a:hover,.travel-road a:hover{border-color:#1b6a52;background:#eef7f1}
+.travel-reads a:focus-visible,.travel-road a:focus-visible{outline:3px solid #1b6a52;outline-offset:2px}
+.travel-road{margin:36px 0 0;padding:26px 28px;border-radius:22px;background:#f3ead8}
+.travel-road h3{font-family:var(--font-display);font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.1;margin:0 0 6px;color:#17242b}
+.travel-road p{font-size:18px;line-height:1.5;margin:0 0 16px;color:#3b3a34}
+.travel-road div{display:flex;flex-wrap:wrap;gap:10px}
+.travel-road a{border-color:#d9c59c}
+.travel-quote{margin:34px 0 6px;padding:6px 0 6px 26px;border-left:4px solid #b98a3c;max-width:74ch}
+.travel-quote p{font-family:var(--font-display);font-size:clamp(21px,2.1vw,27px);line-height:1.45;margin:0 0 10px;color:#17242b}
+.travel-quote .travel-quote-credit{font-family:var(--font-body,inherit);font-size:16px;line-height:1.4;color:#5a5648;margin:0}
+
+/* L'école qui accueille le cours, au-dessus des soutiens. Le logo est le fichier officiel, non retouché. */
+.project-supports.project-host{padding-bottom:22px}
+.project-supports.project-host .supporter-logo-link{width:min(380px,86vw);padding:26px 30px}
+.project-supports.project-host .supporter-logo-link img{width:100%;max-width:300px;height:auto}
+.project-supports.project-host+.project-supports{border-top:0;padding-top:0}
+
+/* À propos : un seul onglet, l'enseignant. coEnergy et DeepTMS en sous-onglets, à l'intérieur de son encadré. */
+.site-about .site-about-heading{display:inline-block;margin:0;padding:12px 20px;border:1px solid #cdd7cb;border-bottom:0;border-radius:9px 9px 0 0;background:#fffdf7;box-shadow:inset 0 3px #56796a;font-family:var(--font-body);font-size:16px;font-weight:700;line-height:1.5;letter-spacing:0;color:#294b45}
+.site-about-card{background:#fffdf7;border:1px solid #cdd7cb;border-radius:0 10px 10px 10px;padding:25px 29px}
+.site-about-card>.site-about-panel,.about-enhanced .site-about-card>.site-about-panel{background:transparent;border:0;border-radius:0;padding:0;margin:0}
+.site-about-subtabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding-top:18px;border-top:1px solid #dfe5da}
+.site-about-subtabs button{border:1px solid #cdd7cb;border-radius:999px;background:#f1f2e9;color:#3c5a50;font-size:15px;font-weight:700;line-height:1.4;min-height:44px;padding:9px 18px;cursor:pointer}
+.site-about-subtabs button::after{content:'+';margin-left:10px;font-weight:400}
+.site-about-subtabs button[aria-expanded=true]{background:#fff;color:#294b45;box-shadow:inset 0 0 0 2px #56796a}
+.site-about-subtabs button[aria-expanded=true]::after{content:'\2212'}
+.site-about-subtabs button:hover{background:#f9faf3}
+.site-about-card>.site-about-panel.about-sub,.about-enhanced .site-about-card>.site-about-panel.about-sub{margin-top:14px;padding:20px 22px;border-radius:10px;background:#f4f6ee}
+.site-about-card>.about-sub+.about-sub{margin-top:14px}
+@media (max-width:700px){.site-about-card{padding:22px 18px}.site-about-card>.site-about-panel.about-sub,.about-enhanced .site-about-card>.site-about-panel.about-sub{padding:16px}}
+
+/* Chansons : un fond de portée et de notes, très discret, derrière toute la page. Les paroles restent sur leur papier. */
+.songs-page{position:relative}
+.songs-page::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.085;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22640%22 height=%22340%22 viewBox=%220 0 640 340%22%3E%3Cg fill=%22none%22 stroke=%22%236b5140%22 stroke-width=%221%22%3E%3Cpath d=%22M0 60H640%22/%3E%3Cpath d=%22M0 72H640%22/%3E%3Cpath d=%22M0 84H640%22/%3E%3Cpath d=%22M0 96H640%22/%3E%3Cpath d=%22M0 108H640%22/%3E%3Cpath d=%22M0 230H640%22/%3E%3Cpath d=%22M0 242H640%22/%3E%3Cpath d=%22M0 254H640%22/%3E%3Cpath d=%22M0 266H640%22/%3E%3Cpath d=%22M0 278H640%22/%3E%3C/g%3E%3Cg fill=%22%236b5140%22 stroke=%22%236b5140%22 stroke-width=%221.6%22 stroke-linecap=%22round%22%3E%3Cellipse cx=%2270%22 cy=%22102%22 rx=%226.6%22 ry=%224.7%22 transform=%22rotate(-20 70 102)%22/%3E%3Cpath d=%22M76 101V66%22/%3E%3Cellipse cx=%22118%22 cy=%2296%22 rx=%226.6%22 ry=%224.7%22 transform=%22rotate(-20 118 96)%22/%3E%3Cpath d=%22M124 95V60%22/%3E%3Cellipse cx=%22166%22 cy=%2290%22 rx=%226.6%22 ry=%224.7%22 transform=%22rotate(-20 166 90)%22/%3E%3Cpath d=%22M172 89V54%22/%3E%3Cellipse cx=%22214%22 cy=%2284%22 rx=%226.6%22 ry=%224.7%22 transform=%22rotate(-20 214 84)%22/%3E%3Cpath d=%22M220 83V48%22/%3E%3Cpath d=%22M76 66L220 48%22 stroke-width=%225%22/%3E%3Cellipse cx=%22300%22 cy=%2278%22 rx=%226.6%22 ry=%224.7%22 transform=%22rotate(-20 300 78)%22/%3E%3Cpath d=%22M306 77V42%22/%3E%3Cellipse cx=%22360%22 cy=%2290%22 rx=%226.6%22 ry=%224.7%22 transform=%22rotate(-20 360 90)%22/%3E%3Cpath d=%22M366 89V54%22/%3E%3Cellipse cx=%22440%22 cy=%2272%22 rx=%226.6%22 ry=%224.7%22 transform=%22rotate(-20 440 72)%22/%3E%3Cellipse cx=%22520%22 cy=%2284%22 rx=%226.6%22 ry=%224.7%22 transform=%22rotate(-20 520 84)%22/%3E%3Cpath d=%22M526 83V48%22/%3E%3Cellipse cx=%2240%22 cy=%22266%22 rx=%226.6%22 ry=%224.7%22 transform=%22rotate(-20 40 266)%22/%3E%3Cpath d=%22M46 265V230%22/%3E%3Cellipse cx=%22100%22 cy=%22254%22 rx=%226.6%22 ry=%224.7%22 transform=%22rotate(-20 100 254)%22/%3E%3Cpath d=%22M106 253V218%22/%3E%3Cpath d=%22M46 230L106 218%22 stroke-width=%225%22/%3E%3Cellipse cx=%22190%22 cy=%22248%22 rx=%226.6%22 ry=%224.7%22 transform=%22rotate(-20 190 248)%22/%3E%3Cellipse cx=%22270%22 cy=%22260%22 rx=%226.6%22 ry=%224.7%22 transform=%22rotate(-20 270 260)%22/%3E%3Cpath d=%22M276 259V224%22/%3E%3Cellipse cx=%22330%22 cy=%22266%22 rx=%226.6%22 ry=%224.7%22 transform=%22rotate(-20 330 266)%22/%3E%3Cpath d=%22M336 265V230%22/%3E%3Cellipse cx=%22390%22 cy=%22254%22 rx=%226.6%22 ry=%224.7%22 transform=%22rotate(-20 390 254)%22/%3E%3Cpath d=%22M396 253V218%22/%3E%3Cellipse cx=%22480%22 cy=%22242%22 rx=%226.6%22 ry=%224.7%22 transform=%22rotate(-20 480 242)%22/%3E%3Cpath d=%22M474 243V278%22/%3E%3Cellipse cx=%22560%22 cy=%22236%22 rx=%226.6%22 ry=%224.7%22 transform=%22rotate(-20 560 236)%22/%3E%3Cpath d=%22M554 237V272%22/%3E%3C/g%3E%3C/svg%3E") 0 40px/640px 340px repeat}
+@media print{.songs-page::before{display:none}}
+
+
+/* L'accueil : trois mots hébreux portent les trois étapes, des lettres aux phrases. Lecture de droite à gauche. */
+.chemin{max-width:1240px;margin:44px auto 0;padding:0 20px}
+.chemin-tete{max-width:760px;margin:0 auto 28px;text-align:center}
+.chemin-tete h2{font-size:clamp(34px,4vw,54px);line-height:1.05;margin:0 0 12px}
+.chemin-tete p{font-size:18px;line-height:1.6;margin:0}
+.mots-etapes{--mot:clamp(54px,6.2vw,92px);direction:rtl;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;position:relative}
+.mots-etapes::before{content:'';position:absolute;top:calc(34px + .575 * var(--mot));left:10%;right:10%;border-top:3px dotted rgba(23,36,43,.4)}
+.mot-etape{direction:ltr;position:relative;display:flex;flex-direction:column;padding:34px 26px 26px;border-radius:26px;text-decoration:none;color:var(--ink);box-shadow:0 22px 44px -32px rgba(23,36,43,.6);transition:transform .15s ease}
+.mot-etape[data-course-group=jerusalem]{--mot-accent:#8a5a2b;background:linear-gradient(180deg,#f3e6cf 0%,#fbf5ea 62%)}
+.mot-etape[data-course-group=mer-morte]{--mot-accent:#1f6f7a;background:linear-gradient(180deg,#d7ecea 0%,#f7f3e8 62%)}
+.mot-etape[data-course-group=nord]{--mot-accent:#3c6b3f;background:linear-gradient(180deg,#dcebd5 0%,#f6f7ee 62%)}
+.mot-etape:hover{transform:translateY(-4px)}
+.mot-etape:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.mot-he{display:block;text-align:center;font-family:'Frank Ruhl Libre',Hebrew,serif;font-weight:500;font-size:var(--mot);line-height:1.15;color:var(--ink)}
+.mot-lecture{display:block;text-align:center;font-size:17px;color:var(--muted);margin:6px 0 26px}
+.mot-lecture .phonetic-inline{color:var(--ink)}
+.mot-numero{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fffdf8;font-family:var(--font-display);font-size:22px;margin-bottom:12px}
+.mot-etape h2{font-size:clamp(24px,2.2vw,32px);line-height:1.1;margin:0 0 6px}
+@media (min-width:761px){.mot-etape h2{min-height:2.2em}}
+.mot-theme{font-size:17px;font-weight:700;color:var(--mot-accent);margin:0 0 6px}
+.mot-lieux,.mot-ambiance{font-size:15px;line-height:1.5;color:var(--muted);margin:0 0 4px}
+.mot-etat{margin-top:auto;padding-top:14px;border-top:1px solid rgba(23,36,43,.12);font-size:14px;color:var(--muted)}
+.mot-entrer{margin-top:12px;font-size:16px;font-weight:700}
+.mot-entrer::after{content:' →'}
+.mot-etape:hover .mot-entrer{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:760px){
+  .chemin{padding:0 14px}
+  .mots-etapes{direction:ltr;grid-template-columns:1fr;gap:16px}
+  .mots-etapes::before{display:none}
+}
+@media (prefers-reduced-motion:reduce){.mot-etape{transition:none}.mot-etape:hover{transform:none}}
+/* Pages d'étape : le même chemin, en fil de trois bornes, et les étapes voisines en bas. */
+.etape-fil{margin:24px 0 26px}
+.etape-fil .stage-home{display:inline-block;margin-bottom:14px;font-size:16px;font-weight:600;color:var(--ink);text-underline-offset:4px}
+.etape-fil ol{direction:rtl;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative}
+.etape-fil ol::before{content:'';position:absolute;top:22px;left:16.67%;right:16.67%;border-top:3px dotted rgba(23,36,43,.45)}
+.etape-fil li{direction:ltr;text-align:center;position:relative}
+.etape-fil a{display:grid;justify-items:center;gap:3px;padding:0 8px 10px;text-decoration:none;color:var(--ink);border-radius:14px}
+.etape-fil .etape-borne{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fffdf8;border:2px solid var(--ink);font-family:var(--font-display);font-size:22px;margin-bottom:6px;position:relative;z-index:1}
+.etape-fil .is-current .etape-borne{background:var(--ink);color:#fffdf8;box-shadow:0 0 0 6px var(--region-tint,#eef1ea)}
+.etape-fil strong{font-family:var(--font-display);font-weight:400;font-size:clamp(17px,1.7vw,22px);line-height:1.15}
+.etape-fil small{font-size:14px;color:var(--muted)}
+.etape-fil .is-current strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.etape-fil a:hover .etape-borne{background:#eef1ea}
+.etape-fil .is-current a:hover .etape-borne{background:var(--ink)}
+.course-panel[data-course-panel] .course-heading-copy h1{font-family:var(--font-display);font-weight:400;font-size:clamp(38px,4.6vw,64px);line-height:1.02;letter-spacing:-.7px;margin:0 0 10px;color:var(--region-ink)}
+.stage-page .course-panel{margin-bottom:26px}
+.stage-page .catalog-search{margin:6px 0 22px;max-width:560px}
+.stage-around{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:26px 0 10px}
+.stage-around a{display:grid;gap:2px;padding:16px 22px;border-radius:18px;background:#fffdf8;border:1.5px solid #cdd7cb;color:var(--ink);text-decoration:none;min-width:min(320px,100%)}
+.stage-around a small{font-size:14px;font-weight:700;color:var(--muted)}
+.stage-around a span{font-family:var(--font-display);font-size:24px;line-height:1.15}
+.stage-around a.stage-previous{margin-left:auto;text-align:right}
+.stage-around a:hover{border-color:var(--ink)}
+@media (max-width:640px){.etape-fil small{display:none}.etape-fil strong{font-size:15px}.stage-around a{width:100%}}
+
+/* Page Voyages : la photo du groupe au makhtesh Ramon, en tête du voyage de 2022. */
+.voyages-photo{position:relative;margin:0 0 34px}
+.voyages-photo img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:center 80%;border-radius:22px;box-shadow:0 24px 50px -34px rgba(23,36,43,.55)}
+.voyages-photo figcaption{position:absolute;left:18px;bottom:16px;font-size:15px;font-weight:600;line-height:1.4;color:var(--ink);background:rgba(255,253,248,.9);padding:6px 14px;border-radius:999px}
+@media (max-width:730px){
+  .voyages-photo{margin-bottom:26px}
+  .voyages-photo img{aspect-ratio:3/2;border-radius:16px}
+  .voyages-photo figcaption{position:static;background:none;padding:10px 2px 0;border-radius:0;font-size:14px;font-weight:500;color:var(--muted)}
+}

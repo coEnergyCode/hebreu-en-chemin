@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#31736e">
+  <meta name="description" content="Rechercher l’origine de son prénom et raconter l’histoire d’un ancien personnage qui le portait.">
+  <title>L’histoire de mon prénom · Pratiquer · Hébreu en chemin</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2331736e'/%3E%3Ctext x='32' y='47' text-anchor='middle' fill='%23faf6ee' font-size='48'%3Eא%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="regions.css">
+  <link rel="stylesheet" href="prenoms.css">
+  <script src="prenoms.js" defer></script>
+<link rel="stylesheet" href="phonetics.css"><link rel="stylesheet" href="theme.css"></head>
+<body class="research-page" data-region="jerusalem">
+  <a class="skip-link" href="#pratiquer">Aller à l’activité</a>
+  <header class="header">
+    <a class="brand" href="etape-jerusalem.html" aria-label="Hébreu en chemin, étape Jérusalem et Tel Aviv"><span class="brand-symbol" lang="he" dir="rtl">א</span><span>hébreu<br><strong>en chemin</strong></span></a>
+    <div class="header-caption">L’atelier de Michaël Cohen<span>Cours d’hébreu · Mines Paris – PSL</span></div>
+    <a class="download" href="fiches/AT01_Histoire_de_mon_prenom_A4.pdf" download>Le support A4</a>
+  </header>
+<nav class="site-sections" aria-label="Les espaces du cours"><a href="index.html" aria-current="page">Les étapes</a><a href="chansons.html">Chansons</a><a href="voyages.html">Voyages</a><a href="infos-pratiques.html">Informations pratiques</a></nav>
+<main id="pratiquer" class="research-main">
+    <nav class="research-breadcrumb" aria-label="Fil d’Ariane"><a href="etape-jerusalem.html">Jérusalem et Tel Aviv</a><span aria-hidden="true"> / </span><span>Pratiquer · AT-01</span></nav>
+    <section class="research-hero" aria-labelledby="activity-title">
+      <div><span class="eyebrow green">Pratiquer · recherche et présentation</span><h1 id="activity-title">L’histoire de mon prénom</h1><p>Recherchez l’origine de votre prénom et l’histoire du plus ancien personnage qui le porte dans les sources que vous trouvez, souvent un personnage biblique. Préparez une courte présentation pour la classe, avec vos propres mots.</p></div>
+      <img src="assets/regions/jerusalem.svg" alt="" aria-hidden="true">
+    </section>
+    <aside class="research-method" aria-label="Pour guider la recherche"><h2>Retrouver une histoire</h2><p>Le « premier » porteur est ici le plus ancien retrouvé dans vos sources. Précisez si son histoire vient d’un récit biblique, d’une tradition ou de documents historiques.</p><p>Si votre prénom est récent ou si vous ne trouvez pas de porteur ancien, explorez sa création, ses variantes ou un personnage connu qui le porte. Un prénom n’a pas forcément une origine biblique ni une forme hébraïque.</p></aside>
+    <div class="research-layout">
+      <section class="research-sheet" aria-labelledby="notes-title">
+        <div class="research-sheet-heading"><span class="eyebrow green">Mon carnet de recherche</span><h2 id="notes-title">Je rassemble mes idées.</h2><p>Notez les éléments utiles, puis reformulez-les pour votre présentation.</p></div>
+        <form id="research-form">
+          <section class="research-question">
+      <label for="prenom"><span class="research-number">01</span><span>Mon prénom et ses formes</span></label>
+      <p id="prenom-help">Comment s’écrit et se prononce votre prénom ? A-t-il des variantes dans d’autres langues ou une forme hébraïque, si elle existe ?</p>
+      <textarea id="prenom" name="prenom" rows="3" dir="auto" aria-describedby="prenom-help" data-note></textarea>
+    </section><section class="research-question">
+      <label for="origine"><span class="research-number">02</span><span>Son origine et sa signification</span></label>
+      <p id="origine-help">De quelle langue vient-il ? Que signifie-t-il selon vos sources ? Si plusieurs explications existent, mentionnez-les.</p>
+      <textarea id="origine" name="origine" rows="4" dir="auto" aria-describedby="origine-help" data-note></textarea>
+    </section><section class="research-question">
+      <label for="personnage"><span class="research-number">03</span><span>Le plus ancien personnage retrouvé</span></label>
+      <p id="personnage-help">Qui est-il ? Dans quel texte ou à quelle époque le rencontrez-vous ? Indiquez la forme du prénom qu’il portait.</p>
+      <textarea id="personnage" name="personnage" rows="4" dir="auto" aria-describedby="personnage-help" data-note></textarea>
+    </section><section class="research-question">
+      <label for="histoire"><span class="research-number">04</span><span>Son histoire en quelques phrases</span></label>
+      <p id="histoire-help">Racontez qui est ce personnage et un épisode marquant de son histoire. Qu’avez-vous retenu de lui ?</p>
+      <textarea id="histoire" name="histoire" rows="5" dir="auto" aria-describedby="histoire-help" data-note></textarea>
+    </section><section class="research-question">
+      <label for="sources"><span class="research-number">05</span><span>Mes sources et mes questions</span></label>
+      <p id="sources-help">Notez une référence précise : titre, auteur, page ou lien. Pour un passage biblique, indiquez le livre, le chapitre et les versets. Qu’est-ce qui reste incertain ?</p>
+      <textarea id="sources" name="sources" rows="4" dir="auto" aria-describedby="sources-help" data-note></textarea>
+    </section>
+          <div class="research-save"><button type="button" id="download-notes" hidden>Télécharger mes notes</button><p id="draft-status" role="status">Vous pouvez écrire ici ou utiliser le support A4.</p></div>
+        </form>
+      </section>
+      <aside class="research-aside">
+        <section><span class="eyebrow green">Pour chercher</span><h2>Suivre les sources</h2><p>Commencez par un dictionnaire des prénoms ou une notice de référence. Retrouvez ensuite, si possible, le texte ou le document qui présente le personnage. Comparez les explications lorsqu’elles diffèrent.</p></section>
+        <section><span class="eyebrow green">Pour partager</span><h2>Préparer ma présentation</h2><p>Présentez votre prénom, son origine, puis le personnage et son histoire. Terminez par la source utilisée et, s’il y en a, une question qui reste ouverte.</p></section>
+        <section class="research-checklist" aria-labelledby="checklist-title"><h2 id="checklist-title">Mes repères</h2><label><input type="checkbox" id="check-0" data-check><span>J’explique l’origine proposée pour mon prénom avec mes propres mots.</span></label><label><input type="checkbox" id="check-1" data-check><span>Je raconte l’histoire du personnage retrouvé, ou j’explique mon autre piste.</span></label><label><input type="checkbox" id="check-2" data-check><span>Je cite mes sources et je distingue ce qui est établi de ce qui reste incertain.</span></label></section>
+        <a class="research-pdf" href="fiches/AT01_Histoire_de_mon_prenom_A4.pdf" download>Support de recherche A4 · 2 pages</a>
+      </aside>
+    </div>
+    <a class="research-return" href="etape-jerusalem.html#jerusalem-fiches">← Retrouver les fiches et activités de cette étape</a>
+  </main>
+  <footer class="footer"><div class="footer-mark"><span lang="he" dir="rtl">א</span>Des lettres aux premières phrases.</div><p>Activité proposée par Michaël Cohen<br>Cours d’hébreu · Mines Paris – PSL</p><a href="etape-jerusalem.html">Retour à l’étape</a></footer>
+  <noscript><p class="research-nojs">Pour conserver vos réponses, utilisez le <a href="fiches/AT01_Histoire_de_mon_prenom_A4.pdf">support A4</a> ou copiez-les dans vos notes.</p></noscript>
+</body>
+</html>
