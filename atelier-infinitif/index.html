@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L’atelier de l’infinitif · Hébreu en chemin</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23203f4a'/%3E%3Ctext x='32' y='47' text-anchor='middle' fill='%23faf6ee' font-size='48'%3E%D7%90%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#183b48"><meta name="description" content="Passe du présent à l’infinitif avec רוצה. Six verbes, des phrases à construire et un dialogue à jouer à deux.">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="hanoukka.css"><link rel="stylesheet" href="aller.css"><link rel="stylesheet" href="classe.css">
+<script defer src="archives.js"></script><script defer src="sons.js"></script><script defer src="voix.js"></script><script defer src="reperes.js"></script><script defer src="fete-mots.js"></script><script defer src="fete-sons.js"></script><script defer src="hanoukka.js"></script><script defer src="groupe.js"></script><script defer src="classe.js"></script><script defer src="aller.js"></script><script defer src="cours.js"></script>
+</head>
+<body>
+<header>
+ <a class="brand" href="../index.html" title="Retour à l’accueil d’Hébreu en chemin"><span class="sign he" lang="he">א</span><span>Hébreu en chemin<small>L’atelier de l’infinitif</small></span></a>
+ <div class="tools"><label class="switch"><input type="checkbox" id="trans" checked><span></span>Transcription</label>
+ <button data-do="lex" class="quiet"><i data-icon="search"></i>Lexique</button>
+ <button data-do="memo"><i data-icon="book"></i>Fiche mémo</button></div>
+</header>
+<main>
+ <section class="intro">
+  <div><p class="kicker">Binyan léger · Pa’al</p><h1>Qu’est-ce que tu <em>veux faire&nbsp;?</em></h1>
+   <div class="question"><span class="he" lang="he" dir="rtl">מה את רוצה לעשות?</span><span class="phon">ma at <b>ro-tsa</b> la-a-sot&nbsp;?</span><span id="question-audio"></span></div>
+  </div>
+  <img src="balade.svg" alt="" width="500" height="208">
+ </section>
+ <section class="intro-fete" hidden>
+  <div><p class="kicker">Pause culturelle</p><h1>Hanoukka, <em>la fête des lumières</em></h1>
+   <div class="question"><span class="he" dir="rtl" lang="he">חנוכה</span><span class="phon">kha-nou-ka</span><span id="fete-audio"></span></div>
+  </div>
+  <img src="beignets.svg" width="450" height="175" alt="Des beignets à la confiture saupoudrés de sucre">
+ </section>
+ <nav id="nav" aria-label="Activités du cours"></nav>
+ <section id="atelier" aria-label="Activité en cours"></section>
+ <footer><span>Cours de Michaël Cohen</span><div><a href="../etape-nord.html#nord-fiches">Retour à l’étape 3 · Le Nord</a><button class="link" data-do="teacher">Déroulé du cours</button><a href="enregistrement.html">Texte et enregistrements</a></div></footer>
+</main>
+<dialog id="popup" aria-labelledby="modal-title"><div class="modal-top"><h2 id="modal-title"></h2><button class="square" aria-label="Fermer" data-do="close"><i data-icon="close"></i></button></div><div id="modal-body"></div></dialog>
+<div id="alerte" role="status" hidden></div>
+<div id="papier"></div>
+</body></html>

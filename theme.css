@@ -396,3 +396,16 @@ small,.eyebrow,.catalog-kicker{letter-spacing:.01em}
   .voyages-photo img{aspect-ratio:3/2;border-radius:16px}
   .voyages-photo figcaption{position:static;background:none;padding:10px 2px 0;border-radius:0;font-size:14px;font-weight:500;color:var(--muted)}
 }
+/* Atelier à deux entrées (AT-03) : en autonomie, en classe. Même bouton plein que les fiches, puis le bouton cerclé du site. */
+.atelier-entrees{display:grid;gap:9px;margin:0 0 4px;padding:13px 0 0;border-top:1px solid var(--region-line,var(--line))}
+.atelier-entrees div{display:grid;grid-template-columns:7.4em minmax(0,1fr);gap:2px 12px;align-items:baseline}
+.atelier-entrees dt{font-weight:700;font-size:15px;color:var(--region-accent,var(--ink))}
+.atelier-entrees dd{margin:0;font-size:16px;line-height:1.5;color:var(--text)}
+.lesson-actions a.entree-cerclee{display:inline-flex;gap:14px;align-items:center;justify-content:center;font-family:var(--font-body);font-size:17px;font-weight:700;border-radius:999px;padding:11.5px 22.5px;min-height:43px;border:1.5px solid var(--ink);color:var(--ink);background:transparent;text-decoration:none;text-align:center;white-space:normal}
+.lesson-actions a.entree-cerclee:hover{background:var(--ink);color:#fffdf8}
+.activity-ready .lesson-actions a.entree-cerclee{border-color:var(--green);color:var(--green)}
+.activity-ready .lesson-actions a.entree-cerclee:hover{background:var(--green);color:#fff}
+@media (max-width:450px){
+  .atelier-entrees div{grid-template-columns:1fr}
+  .lesson-actions a.entree-cerclee{width:100%}
+}

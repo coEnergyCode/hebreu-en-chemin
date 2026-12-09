@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 500 208" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="titre">
+<title id="titre">Un vélo bleu, un bouquet dans le panier, sur la promenade de Tel-Aviv.</title>
+<defs>
+ <g id="roue">
+  <circle r="49" fill="#fafcfc" fill-opacity=".72"/>
+  <g stroke="#aec7cd" stroke-width=".92">
+   <path id="rayon" d="M0-47 0 47M-47 0H47"/>
+   <use xlink:href="#rayon" transform="rotate(15)"/><use xlink:href="#rayon" transform="rotate(30)"/>
+   <use xlink:href="#rayon" transform="rotate(45)"/><use xlink:href="#rayon" transform="rotate(60)"/><use xlink:href="#rayon" transform="rotate(75)"/>
+  </g>
+  <circle r="49" stroke="#193f4d" stroke-width="5.3"/>
+  <circle r="46.4" stroke="#f4d5a5" stroke-width="1.85"/>
+  <circle r="44.9" stroke="#5a8590" stroke-width="1.2"/>
+  <circle r="4.25" fill="#34616d" stroke="#f8fafb" stroke-width="1.5"/>
+  <circle r="1.75" fill="#f3c383"/>
+ </g>
+ <g id="balcon">
+  <path fill="#d2e6eb" d="M0 0h62v11H0z"/>
+  <path fill="#a8cdd8" d="M5 0h9v10H5zM18 0h9v10h-9zM36 0h19v10H36z"/>
+  <path stroke="#fafcfc" stroke-width="5" d="M-3 10H59q6 0 6-4"/>
+  <path stroke="#b6d6e0" stroke-width="1.45" d="M-4 13H59q6 0 7-5"/>
+ </g>
+ <g id="fleur">
+  <path fill="currentColor" d="M0-2C-5-10-10 0-4 1c-7 5 2 10 4 4 3 6 11 0 5-4 6-2 0-10-3-4C5-9-3-9 0-2Z"/>
+  <circle cy="1" r="2" fill="#ffedba"/>
+ </g>
+</defs>
+<!-- The coast and white city -->
+<path fill="#e6f3f6" d="M19 150c6-27 21-45 54-57C101 82 112 32 156 28c40-3 52 17 89 27 33 9 59-37 113-23 27 7 39 44 61 48 31 6 57 27 59 70Z"/>
+<circle cx="144" cy="58" r="30" fill="#ffd47a"/>
+<path stroke="#fff" stroke-width="3" d="M93 70h58m-42 6h53m-28 6h47"/>
+<path d="M192 26q6-1 10 5 3-7 10-8m12 13q5 0 7 4 3-5 8-6M42 60q5 0 7 4 3-5 8-6" stroke="#6b9aa5" stroke-width="1.9"/>
+<path fill="#c6e5ec" d="M12 146q107-3 188-1c89 2 210-5 284 2l-12 11-25 4-361 2-59-5Z"/>
+<path d="M20 149h53m-20 6h31m8-6h44m268 7h65m-26-5h35" stroke="#fff" stroke-width="1.8"/>
+<path fill="#d0e7ed" d="M62 145v-30h14V97h19v47h3V88h17v57h70v-44h13V83h11V63h8v17h12v33h9V98h12v-8h14v43h17V69h12v9h9v23h16v45Z"/>
+<path stroke="#b7d9e3" stroke-width="2.4" d="M104 95v39m6-39v39m91-43v39m6-39v39m7-39v39m62 1v-12"/>
+<path fill="#f8fbfc" d="M92 145V96q0-7 7-7h25V78h31v13h19v54Z"/>
+<path fill="#d8ebef" d="M129 81h22v9h-22zm15 10h30v54h-30z"/>
+<path fill="#acced9" d="M98 97h36v6H98zm0 15h36v6H98zm0 15h36v6H98zm47-30h17v6h-17zm0 15h17v6h-17z"/>
+<path stroke="#c1dfe8" stroke-width="2" d="M88 105h52m-52 15h52m-52 15h52M127 77V66m-5 4h11"/>
+<path fill="#d1e6ec" d="M348 146V82h15V66h19V48h19v14h15v82ZM427 145V95h23v50Z"/>
+<path fill="#f8fbfc" d="M368 145V80q0-6 7-6h26V62h23v12h5q8 0 8 8v63Z"/>
+<path fill="#aed1dc" d="M405 65h15v8h-15z"/>
+<path stroke="#9fc6d1" stroke-width="1.5" d="M417 61V45m-6 5h12m-5 5h7"/>
+<use xlink:href="#balcon" x="371" y="81"/><use xlink:href="#balcon" x="371" y="100"/><use xlink:href="#balcon" x="371" y="119"/>
+<path fill="#bddbe3" d="M379 137h23v8h-23zm37 0h13v8h-13z"/>
+<!-- Palm at the edge of the promenade -->
+<path fill="#70aaa9" d="M67 158Q81 106 75 78l4-1q8 38-5 81Z"/>
+<path stroke="#589597" stroke-width="1.6" d="M75 143l-4 1m7-15-5 1m6-16-4 1m5-15-4 1"/>
+<path fill="#62a6a4" d="M77 79Q57 44 30 81q8-5 13-5l7-7-2 6 7-1 6-5-1 5Zm0-1Q80 49 53 39q6 6 6 13l6 3-5 1 4 7 6 3-3 1Zm1 1q20-36 45-11l-12-3-5-4 2 4-7 1-5-2 1 3Zm1 1q27-10 29 24l-7-10-1-4-1 3-6-4 1-3-3 1Z"/>
+<path fill="#428f91" d="M77 78Q50 68 43 103l7-9 6-3 1-5 1 4 6-4 2-4 1 3Zm1 2q-10-30 20-40l-8 9-5 3 4-1-3 6-5 3 4-1Zm-1 0q-16 4-12 29l4-8-1-5 2 2 4-7Z"/>
+<path fill="#96c4bd" d="M446 159q-2-29-24-33 3 15 13 24-14-12-22-9 5 13 22 18Zm1 0q-7-29 9-45 4 15-3 29 6-13 22-16-4 20-22 25l10-1-4 8Z"/>
+<path stroke="#499d99" stroke-width="1.6" d="M446 160q-4-14-17-26m19 25q0-17 5-36m-3 35q4-13 18-24"/>
+<path fill="#9fcfc7" d="M69 163q-23-1-29-17 16 0 22 12-10-18-3-25 11 7 10 23 5-16 19-16-3 14-13 19l17-4-6 8Z"/>
+<path stroke="#91bfc9" stroke-width="1.6" d="M10 164h110m266 0h102m-48 7h27M23 171h22m42 10h15m307-1h12"/>
+<ellipse cx="258" cy="196.5" rx="161" ry="5.2" fill="#dbe9ed"/>
+<path stroke="#a9c7d0" stroke-width="1.8" d="M79 197h343m10 0h11m-384 0h9"/>
+<!-- Wheels, rear rack and fenders -->
+<use xlink:href="#roue" x="178" y="145"/><use xlink:href="#roue" x="340" y="145"/>
+<path stroke="#3b6874" stroke-width="2.4" d="M178 145l-38-60h65l-27 60m-42-60h85"/>
+<path stroke="#0a6075" stroke-width="4" d="M124 145a54 54 0 0 1 100-28m71-2a54 54 0 0 1 83-8"/>
+<path stroke="#4a8f99" stroke-width="1.7" d="M178 145l-53-10m215 10 36-39"/>
+<path stroke="#a94938" stroke-width="5" d="M125 126l-2 8"/>
+<path stroke="#d46850" stroke-width="3" d="M123 126l-2 7"/>
+<!-- Drive, kickstand and step-through frame -->
+<path stroke="#37606f" stroke-width="3" d="M244 151l-16 42h-6m17-47-10-16h-9"/>
+<path stroke="#527b84" stroke-width="3.3" d="M213 63l9 28m79-12-9-26"/>
+<path stroke="#185065" stroke-width="4" d="M178 145l42-63 19 64Z"/>
+<path stroke="#0b6d82" stroke-width="6.8" d="M219 79l20 67q25-1 41-14l31-31M303 78l9 29q9 31 28 38"/>
+<path stroke="#15677c" stroke-width="4.6" d="M228 112q16 12 38 1l40-25"/>
+<path stroke="#72b3b0" stroke-width="1.4" d="M240 143q24-1 39-13l28-28m-85-20 7 24m7 6q14 6 30-2l36-22"/>
+<path stroke="#efb64f" stroke-width="3" d="M299 79l8-2m0 29 9-3M217 83l6-2"/>
+<path fill="#ecf4ef" stroke="#2e6979" stroke-width="2.8" d="M178 139l59-6a13 13 0 1 1 0 26l-59-8a6 6 0 0 1 0-12Z"/>
+<path d="M186 145h33" stroke="#55959e" stroke-width="2"/>
+<circle cx="178" cy="145" r="3" fill="#376270"/>
+<circle cx="239" cy="146" r="9.5" fill="#a2c6c6" stroke="#396573" stroke-width="2"/>
+<path stroke="#244e5e" stroke-width="3.6" d="M239 146l12 16"/>
+<circle cx="239" cy="146" r="2.4" fill="#fff5ce"/>
+<path stroke="#183b48" stroke-width="4.2" d="M245 163h15"/>
+<path d="M247 162h11" stroke="#efb64f" stroke-width="1.5"/>
+<path fill="#a35236" d="M197 61q0-7 10-6l24 3q7 1 5 5l-16 1q-23 10-23-3Z"/>
+<path fill="#d98757" d="M198 60q0-6 9-5l24 3q5 0 5 3l-15-1q-19 6-23 0Z"/>
+<!-- Curved handlebars, brake cable, bell -->
+<path d="M302 75l-6-25q-3-11-14-5l-13 6" stroke="#376673" stroke-width="4"/>
+<path d="M276 50q38 15 34 39" stroke="#284f5c" stroke-width="1.4"/>
+<path d="M275 52l9 3" stroke="#376673" stroke-width="2.6"/>
+<path d="M266 52l14-6" stroke="#a95331" stroke-width="7"/>
+<path d="M266 51l14-6" stroke="#d4814c" stroke-width="3.6"/>
+<path fill="#efb64f" stroke="#8e683b" stroke-width="1.2" d="M283 44q0-10 9-7 4 1 4 6Z"/>
+<path stroke="#376673" stroke-width="2" d="M282 45l15-1"/>
+<path stroke="#376673" stroke-width="2.3" d="M302 78h12l12 10h39m-42 1 17 56 21-56"/>
+<!-- Market basket -->
+<path fill="#fffaf0" stroke="#9d593c" stroke-width="1.5" d="M319 64l-7-26 16-4 7 23Z"/>
+<path fill="#da7658" d="M312 38l4-1 7 26-4 1Z"/>
+<path fill="#318c8e" d="M326 60l3-32 13 2-3 30Z"/>
+<path stroke="#ddf0e2" stroke-width="2" d="M330 33l11 1m-12 3 11 1"/>
+<path stroke="#347970" stroke-width="2.1" d="M344 62l15-38m-10 35 23-22m-23 18-5-26"/>
+<path fill="#479887" d="M352 44q-3-17 11-22-2 14-11 22m-2 6q-14-3-13-14 10 1 13 14m6 3q9-13 24-8-12 10-24 8m-9-17q-11-11-5-21 7 4 5 21Z"/>
+<use xlink:href="#fleur" x="357" y="20" color="#e37558"/><use xlink:href="#fleur" x="370" y="33" color="#efac39"/><use xlink:href="#fleur" x="345" y="32" color="#e69479"/>
+<path fill="#e5b474" stroke="#a66c3f" stroke-width="1.9" d="M313 57h60l-9 31h-41Z"/>
+<path stroke="#b87945" stroke-width="1.45" d="M319 65h50m-48 7h46m-44 7h42m-42-19 7 26m2-26 4 26m6-26 1 26m8-26-2 26m11-26-5 26m13-26-7 26"/>
+<path stroke="#f4d399" stroke-width="1.9" d="M318 63h51m-48 7h46m-44 7h42m-40 7h38"/>
+<path stroke="#a56e43" stroke-width="5" d="M313 57h60"/>
+<path stroke="#f3c382" stroke-width="2.3" d="M313 56h60"/>
+</svg>

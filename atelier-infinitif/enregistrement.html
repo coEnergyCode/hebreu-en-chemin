@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183b48">
+<title>Les prises de voix · Hébreu en chemin</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23203f4a'/%3E%3Ctext x='32' y='47' text-anchor='middle' fill='%23faf6ee' font-size='48'%3E%D7%90%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Hebrew;src:url('hebrew.ttf') format('truetype');font-weight:400;font-display:swap}
+:root{--ink:#183b48;--sub:#536974;--blue:#08699d;--line:#d8e3e8;--soft:#e9f4fa;--red:#b12f43;--green:#176c58}
+*{box-sizing:border-box}body{margin:0;background:#f5f8fa;color:var(--ink);font:16px/1.53 'Avenir Next',Avenir,'Segoe UI',Arial,sans-serif}
+main{width:min(100%,1040px);margin:auto;padding:25px 32px 55px}
+header,.brand,.controls,.track,.summary,.actions,.nav,.navbox,.segment,.badge,.label,.brandicon,button,.helpcheck{display:flex;align-items:center}
+header,.summary,.nav,.track{justify-content:space-between}header{margin-bottom:38px;gap:12px}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:var(--ink)}
+.brand{gap:12px;color:var(--ink);text-decoration:none;font-size:17px;font-weight:700;line-height:1.35;letter-spacing:-.25px}.brand small{display:block;color:var(--sub);font-size:14px;font-weight:400;margin-top:3px}
+.brandicon{justify-content:center;flex:none;width:47px;height:47px;background:var(--ink);color:#fff;border-radius:15px;font:29px/1 Hebrew,Arial,sans-serif}
+.back{font-size:15px;font-weight:600;white-space:nowrap}h1,h2,p{margin:0}h1{font-size:clamp(34px,4.5vw,47px);letter-spacing:-1.6px;line-height:1.15;font-weight:650}h1 em{font-style:normal;color:var(--blue)}
+.intro{max-width:740px;margin-top:12px;color:var(--sub);font-size:17px}.summary{gap:18px;margin:26px 0 18px;flex-wrap:wrap}
+.controls,.actions,.navbox{flex-wrap:wrap;gap:10px}.segment{border-radius:15px;padding:5px;background:#e5edf1;gap:3px}.segment button{background:transparent;color:var(--sub);border:0;min-height:42px}
+.segment button[aria-pressed=true]{color:var(--ink);background:#fff;box-shadow:0 2px 6px #183b4814}
+button,select{font:inherit;font-weight:600;color:inherit;min-height:46px;padding:10px 16px;cursor:pointer;background:white;border:1px solid var(--line);border-radius:12px;gap:9px;justify-content:center;line-height:1.3}
+button:hover:not(:disabled){background:var(--soft)}button:disabled,select:disabled{opacity:.52;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #2489b2;outline-offset:3px}
+select{max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' stroke='%23183b48' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") right 13px center no-repeat;padding-right:39px;font-size:15px}
+button svg{width:20px;height:20px;flex:none}button.primary{color:white;background:var(--ink);border-color:var(--ink)}button.primary:hover:not(:disabled){background:#245b6e}
+button.rec{color:#fff;background:var(--red);border-color:var(--red);min-height:52px;font-weight:650;padding:13px 22px}button.rec:hover:not(:disabled){background:#942739}
+button.stop{background:var(--ink);border-color:var(--ink)}.rec .dot{width:13px;height:13px;border:2px solid #fff;border-radius:50%;box-shadow:inset 0 0 0 2px var(--red);background:#fff}.stop .dot{box-shadow:none;border-radius:2px}
+.helpcheck{gap:8px;cursor:pointer;font-size:15px;min-height:44px}.helpcheck input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
+.card,.section{background:#fff;border:1px solid var(--line);border-radius:23px;box-shadow:0 12px 40px #153b4b08}
+.track,.nav{gap:14px;padding:18px 24px;flex-wrap:wrap}.track{border-bottom:1px solid #e6edf1}.pos{color:var(--sub);font-size:15px;font-variant-numeric:tabular-nums}.nav{border-top:1px solid #e6edf1}
+.prompt{text-align:center;padding:30px 24px 23px}.label{gap:9px;justify-content:center;flex-wrap:wrap}.badge{gap:7px;display:inline-flex;font-size:14px;font-weight:600;color:var(--blue);line-height:1.4;padding:5px 12px;background:var(--soft);border-radius:25px}
+.badge.saved{color:var(--green);background:#e8f7ef}.badge.recording{color:var(--red);background:#fff0f1}.he{font:400 32px/1.45 Hebrew,Arial,sans-serif;direction:rtl;unicode-bidi:isolate;overflow-wrap:anywhere}
+.prompt .he{margin:20px auto 10px;font-size:clamp(44px,6.6vw,78px);line-height:1.28;text-wrap:balance}.prompt .phon{font-size:clamp(19px,2.4vw,25px);color:var(--blue);font-weight:600}
+.meaning{color:var(--sub)}.prompt .meaning{margin:5px 0 0;font-size:18px}.nohelp .phon,.nohelp .meaning{display:none}
+.actions{justify-content:center;margin:25px 0 6px}.quiet{background:transparent;border-color:transparent;font-size:15px;color:var(--blue);padding:9px 10px}.quiet.erase{color:var(--red)}
+#player{margin:19px auto 0;display:block;width:min(380px,100%);height:45px}#message,#notice{padding:10px 14px;background:#fff2e7;border-radius:12px;color:#793c1b;margin:14px auto 0;font-size:15px;max-width:740px}#notice{max-width:none;margin-bottom:15px}
+.progress{margin:23px 0 13px;flex:1;min-width:190px}.progress p{font-size:15px;font-weight:600;margin-bottom:8px}.progress progress{display:block;appearance:none;width:100%;height:8px;border:0;border-radius:12px;background:#dde9ee;overflow:hidden;accent-color:var(--green)}progress::-webkit-progress-bar{background:#dde9ee}progress::-webkit-progress-value{background:var(--green);border-radius:12px}progress::-moz-progress-bar{background:var(--green)}
+.export{display:flex;align-items:center;gap:26px;flex-wrap:wrap;margin:5px 0 10px}.export button{margin-top:9px}
+.note{color:var(--sub);font-size:15px;max-width:850px;margin-top:14px}.note strong{color:var(--ink)}.section{padding:20px 24px;margin-top:20px}.section h2{color:var(--blue);font-size:21px;letter-spacing:-.4px;margin:0 0 8px}
+.line{display:grid;grid-template-columns:42px minmax(0,1.1fr) minmax(0,1fr) auto;gap:20px;align-items:center;border-top:1px solid #e4ecf1;padding:13px 0;break-inside:avoid}
+.line .num{font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}.line .he{text-align:right}.line .phon{color:var(--blue)}.line .meaning{font-size:15px}.line button{font-size:14px;min-width:115px}.line button.done{color:var(--green);background:#e8f7ef;border-color:#cfeada}.nohelp .line{grid-template-columns:42px minmax(0,1fr) auto}.nohelp .help{display:none}
+[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:680px){
+ main{padding:18px 15px 40px}header{margin-bottom:28px}.brand{gap:8px;font-size:16px}.brand small{font-size:13px}.brandicon{width:40px;height:40px;border-radius:12px;font-size:25px}.back{font-size:14px}
+ .intro{font-size:16px}h1{letter-spacing:-1px}.summary{gap:6px;margin:20px 0 12px}.segment{width:100%}.segment button{flex:1;padding:10px 8px;font-size:15px}.controls{justify-content:space-between;width:100%}
+ .prompt{padding:20px 14px 14px}.prompt .he{margin:18px 0 10px}.prompt .meaning{font-size:16px}.track,.nav{gap:9px;padding:13px 14px}.track select{flex:1;padding-left:9px}.track .pos{font-size:14px}.nav .navbox{width:100%;display:grid;grid-template-columns:1fr 1fr}.nav .quiet{width:100%}
+ .actions{gap:6px;margin:18px 0 0}.actions button.rec{width:100%}.actions .quiet{padding:8px;font-size:14px}.export{gap:0}.export button{width:100%;margin-top:2px}.section{padding:16px 14px}.line,.nohelp .line{grid-template-columns:32px minmax(0,1fr);gap:7px 10px}.line .he{font-size:30px}.line .help,.line button{grid-column:2}.line button{justify-self:end;min-height:43px}.line .phon,.line .meaning{text-align:right}
+}
+@media(max-width:375px){.brand small{display:none}.brand{font-size:14px}.back{font-size:13px}.navbox button{font-size:14px;padding:10px 8px}}
+@media print{
+ @page{size:A4;margin:13mm}body{background:white;color:#111;font-size:11pt}main{padding:0;max-width:none;width:100%}header,.summary,#solo,.export,.note,.line button,#notice,.intro{display:none!important}h1{font-size:22pt;margin-bottom:12pt}#list[hidden],#list{display:block!important}.section{padding:0;margin:13pt 0 0;border:none;box-shadow:none}.section h2{font-size:14pt;break-after:avoid}.line,.nohelp .line{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr);gap:15px;padding:6pt 0}.nohelp .line{grid-template-columns:28px 1fr}.line .help{grid-column:auto}.line .he{font-size:20pt}.line .num,.line .phon,.line .meaning{font-size:10pt;text-align:left}.line .he,.line .help,.line .num{break-inside:avoid}
+}
+#model{display:block;width:min(360px,100%);height:40px;margin:12px auto 16px}
+@media print{#model{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <a class="brand" href="index.html"><span class="brandicon" lang="he">א</span><span>Hébreu en chemin<small>Vouloir et l’infinitif</small></span></a>
+ <a class="back" href="index.html">Retour à l’atelier</a>
+</header>
+<h1>Le texte <em>et ta voix.</em></h1>
+<p class="intro">Écoute les 30 mots de Michaël, puis les phrases assemblées avec sa voix. Tu peux enregistrer ta lecture des phrases, des mots de Hanoukka et des prénoms de la classe. Chaque prénom enregistré sera repris dans « Mes phrases » sur cet appareil.</p>
+<div id="notice" role="status" hidden></div>
+<div class="summary">
+ <div class="segment" role="group" aria-label="Affichage du texte">
+  <button id="soloBtn" aria-pressed="true" aria-controls="solo">Une par une</button>
+  <button id="listBtn" aria-pressed="false" aria-controls="list">Texte complet</button>
+ </div>
+ <div class="controls">
+  <label class="helpcheck"><input type="checkbox" id="aides" checked> Aides de lecture</label>
+  <button class="quiet" id="print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h2"/></svg>Imprimer</button>
+ </div>
+</div>
+<section id="solo" class="card" aria-label="Prompteur">
+ <div class="track"><label for="group" class="sr">Choisir une partie</label><select id="group"></select><span id="position" class="pos"></span></div>
+ <div class="prompt">
+  <div class="label"><span id="state" class="badge" role="status">Modèle du cours</span></div>
+  <div aria-live="polite" aria-atomic="true"><p class="he" id="he" dir="rtl" lang="he"></p><p id="phon" class="phon"></p><p id="fr" class="meaning"></p></div>
+  <audio id="model" controls aria-label="Écouter le modèle de Michaël" preload="metadata"></audio>
+  <div class="actions">
+   <button id="mic" class="rec"><span class="dot" aria-hidden="true"></span><span id="recText">Enregistrer</span><span id="timer" hidden>00:00</span></button>
+   <button id="import" class="quiet">Importer un son</button>
+   <input type="file" id="file" hidden accept="audio/*,.m4a,.mp3,.ogg,.wav,.webm,.aac,.caf,.flac,.opus">
+   <button id="erase" class="quiet erase" hidden>Effacer la prise</button>
+  </div>
+  <audio id="player" aria-label="Réécouter ma prise" controls preload="metadata" hidden></audio>
+  <p id="message" role="alert" hidden></p>
+ </div>
+ <div class="nav">
+  <div class="navbox"><button id="prev">Précédente</button><button class="primary" id="next">Suivante</button></div>
+  <button id="missing" class="quiet">Prochaine ligne à pratiquer</button>
+ </div>
+</section>
+<section id="list" aria-label="Texte complet" hidden></section>
+<div class="export">
+ <div class="progress"><p id="total" aria-live="polite"></p><progress id="meter" aria-labelledby="total" max="1" value="0"></progress></div>
+ <button class="primary" id="zip" disabled><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Télécharger les prises (.zip)</span></button>
+</div>
+<p class="note"><strong>Tes prises personnelles restent dans ce navigateur.</strong> Tu peux les écouter ici et dans l’atelier sur cet appareil. Télécharge le ZIP avant d’effacer les données du navigateur. Le ZIP contient uniquement tes prises personnelles.</p>
+<noscript>Active JavaScript pour afficher les textes et enregistrer ta voix.</noscript>
+</main>
+<script src="archives.js"></script><script src="sons.js"></script><script src="voix.js"></script><script src="fete-mots.js"></script><script src="fete-sons.js"></script><script src="groupe.js"></script><script src="classe.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const items=window.LECTURES||window.PRISES||[];
+const nbModeles=items.filter(p=>window.ARCHIVES[p.id]).length;
+const clips=new Map(), first=new Map(), listButtons=[];
+let db=null, current=0, locked=false, recording=null, liveStream=null, timerId=0, playerURL='', exporting=false;
+const supportsMic=!!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
+function tell(text,area='message'){ $(area).hidden=!text; $(area).textContent=text; }
+function make(tag,cls,text){const el=document.createElement(tag);el.className=cls;el.textContent=text;return el}
+function code(i){return String(i+1).padStart(2,'0')}
+function storageWarning(){tell('La sauvegarde automatique est indisponible. Télécharge tes prises avant de quitter cette page.','notice')}
+function openDB(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open('hebreu-infinitif-1',1);
+  req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('prises'))req.result.createObjectStore('prises')};
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onblocked=()=>reject(new Error('blocked'));
+ });
+}
+function storeChange(id,blob){
+ return new Promise((resolve,reject)=>{
+  let tr=db.transaction('prises','readwrite'), store=tr.objectStore('prises');
+  if(blob)store.put(blob,id);else store.delete(id);
+  tr.oncomplete=resolve;tr.onerror=tr.onabort=()=>reject(tr.error);
+ });
+}
+async function loadDB(){
+ try{
+  db=await openDB();db.onversionchange=()=>{db.close();db=null;storageWarning()};
+  await new Promise((resolve,reject)=>{
+   const tr=db.transaction('prises','readonly'), store=tr.objectStore('prises');
+   items.forEach(item=>{const r=store.get(item.id);r.onsuccess=()=>{if(r.result instanceof Blob && r.result.size)clips.set(item.id,r.result)}});
+   tr.oncomplete=resolve;tr.onabort=tr.onerror=()=>reject(tr.error);
+  });
+ }catch{storageWarning()}
+}
+function groupsAndList(){
+ const sections=new Map();
+ items.forEach((item,i)=>{
+  const name=item.group||'Atelier';
+  if(!sections.has(name)){
+   first.set(name,i);let part=make('section','section','');part.append(make('h2','',name));
+   sections.set(name,part);$('list').append(part);$('group').add(new Option(name,name));
+  }
+  const row=make('div','line',''), he=make('p','he',item.he), help=make('div','help',''), b=make('button','','Lire');
+  he.dir='rtl';he.lang='he';help.append(make('p','phon',item.phon),make('p','meaning',item.fr));
+  b.onclick=()=>{if(locked)return;go(i);showList(false);$('solo').scrollIntoView({block:'start'});const target=window.ARCHIVES[item.id]?$('model'):clips.has(item.id)?$('player'):$('mic');target.focus({preventScroll:true});if(target.play)target.play().catch(()=>{})};
+  listButtons.push(b);row.append(make('span','num',code(i)),he,help,b);sections.get(name).append(row);
+ });
+}
+function showList(value){
+ if(locked)return;
+ $('list').hidden=!value;$('solo').hidden=value;$('soloBtn').setAttribute('aria-pressed',String(!value));$('listBtn').setAttribute('aria-pressed',String(value));
+ if(value){$('player').pause();$('model').pause()}
+}
+function progress(){
+ const n=clips.size;
+ $('total').textContent=nbModeles+' modèles disponibles · '+n+(n>1?' prises personnelles':' prise personnelle');
+ $('meter').max=items.length||1;$('meter').value=n;$('meter').hidden=!n;
+ $('zip').disabled=!n||locked||exporting;
+ listButtons.forEach((btn,i)=>{const done=clips.has(items[i].id);btn.textContent=done?(window.ARCHIVES[items[i].id]?'Comparer':'Réécouter'):window.ARCHIVES[items[i].id]?'Écouter':'Enregistrer';btn.classList.toggle('done',done);btn.setAttribute('aria-label',btn.textContent+' · '+code(i)+' · '+items[i].fr);btn.disabled=locked});
+}
+function controls(){
+ ['group','import','erase','print','listBtn','soloBtn'].forEach(id=>$(id).disabled=locked);
+ $('mic').disabled=!supportsMic||(locked&&!recording);
+ $('prev').disabled=locked||current===0;$('next').disabled=locked||current===items.length-1;
+ $('missing').disabled=locked||clips.size===items.length||(!clips.has(items[current]?.id)&&clips.size===items.length-1);
+ progress();
+}
+function hold(value){locked=value;$('model').controls=!value;controls()}
+function playerOff(){
+ $('player').pause();$('player').removeAttribute('src');$('player').load();$('player').hidden=true;
+ if(playerURL)URL.revokeObjectURL(playerURL);playerURL='';
+}
+function go(i){
+ if(locked||!items[i])return;
+ current=i;const p=items[i],clip=clips.get(p.id);document.querySelector('.back').href=p.id.startsWith('fete-')?'index.html#hanoukka':'index.html';
+ playerOff();tell('');$('model').pause();const model=window.ARCHIVES[p.id];$('model').hidden=!model;if(model)$('model').src=model;else{$('model').removeAttribute('src');$('model').load()}
+ $('position').textContent=code(i)+' / '+items.length;$('group').value=p.group||'Atelier';
+ $('he').textContent=p.he;$('phon').textContent=p.phon;$('fr').textContent=p.fr;
+ $('state').textContent=model?(clip?'Modèle et prise personnelle':'Modèle du cours'):(clip?'Prise personnelle':p.group+' · à enregistrer');$('state').className=clip?'badge saved':'badge';
+ $('erase').hidden=!clip;$('recText').textContent=clip?'Réenregistrer':'Enregistrer';
+ $('mic').classList.remove('stop');$('timer').hidden=true;
+ if(clip){playerURL=URL.createObjectURL(clip);$('player').src=playerURL;$('player').hidden=false}
+ if(!supportsMic)$('mic').title='Tu peux importer une prise enregistrée sur ton appareil.';
+ controls();
+}
+async function save(blob){
+ const id=items[current].id;
+ if(blob)clips.set(id,blob);else clips.delete(id);
+ try{if(db)await storeChange(id,blob);else storageWarning()}catch{storageWarning()}
+ hold(false);go(current);
+}
+function stopTracks(){if(liveStream)liveStream.getTracks().forEach(t=>t.stop());liveStream=null;clearInterval(timerId)}
+function fail(text){stopTracks();recording=null;hold(false);go(current);tell(text)}
+$('model').onplay=()=>$('player').pause();
+$('player').onplay=()=>$('model').pause();
+async function record(){
+ $('model').pause();
+ if(recording){
+  const rec=recording;recording=null;$('mic').disabled=true;clearInterval(timerId);
+  if(rec.state!=='inactive')rec.stop();
+  return;
+ }
+ if(locked||!supportsMic)return;
+ if(clips.has(items[current].id)&&!confirm('Remplacer cette prise si le nouvel enregistrement réussit ?'))return;
+ $('player').pause();tell('');hold(true);$('state').textContent='Accès au micro…';
+ try{
+  liveStream=await navigator.mediaDevices.getUserMedia({audio:true});
+  if(document.hidden){fail('Reviens sur cette page avant de lancer une prise.');return}
+  const mime=['audio/mp4','audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported?.(t));
+  const rec=mime?new MediaRecorder(liveStream,{mimeType:mime}):new MediaRecorder(liveStream),chunks=[];
+  let broken=false;
+  rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  rec.onerror=()=>{broken=true;stopTracks()};
+  rec.onstop=async()=>{
+   recording=null;stopTracks();
+   const blob=new Blob(chunks,{type:rec.mimeType||chunks[0]?.type||'audio/webm'});
+   if(broken||!blob.size){fail('La prise n’a pas abouti. Réessaie ou importe un fichier audio.');return}
+   await save(blob);
+  };
+  rec.start();recording=rec;controls();$('player').hidden=true;
+  $('state').textContent='Enregistrement en cours';$('state').className='badge recording';
+  $('mic').classList.add('stop');$('recText').textContent='Arrêter';$('timer').textContent='00:00';$('timer').hidden=false;
+  const start=Date.now();timerId=setInterval(()=>{let s=Math.floor((Date.now()-start)/1000);$('timer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},300);
+ }catch{fail('Le micro n’est pas accessible. Autorise-le dans ton navigateur ou importe une prise depuis ton appareil.')}
+}
+$('mic').onclick=record;
+$('erase').onclick=async()=>{if(!locked&&confirm('Effacer la prise de cette ligne sur cet appareil ?')){hold(true);await save(null)}};
+$('import').onclick=()=>{if(!locked)$('file').click()};
+$('file').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file||locked)return;
+ if(!file.size||(!file.type.startsWith('audio/')&&!/\.(m4a|mp3|wav|webm|ogg|aac|flac|caf|opus)$/i.test(file.name))){tell('Choisis un fichier audio non vide.');return}
+ if(clips.has(items[current].id)&&!confirm('Remplacer la prise de cette ligne par le fichier choisi ?'))return;
+ hold(true);await save(file);
+};
+$('player').onerror=()=>{if($('player').hasAttribute('src'))tell('Ce navigateur ne lit pas ce format. Importe une prise en MP3 ou M4A.')};
+$('prev').onclick=()=>go(current-1);$('next').onclick=()=>go(current+1);
+$('missing').onclick=()=>{for(let j=1;j<items.length;j++){let i=(current+j)%items.length;if(!clips.has(items[i].id)){go(i);break}}};
+$('group').onchange=e=>go(first.get(e.target.value));
+$('listBtn').onclick=()=>showList(true);$('soloBtn').onclick=()=>showList(false);
+$('aides').onchange=e=>document.body.classList.toggle('nohelp',!e.target.checked);
+$('print').onclick=()=>window.print();
+window.addEventListener('pagehide',()=>{if(recording&&recording.state!=='inactive')recording.stop();stopTracks()});
+window.addEventListener('beforeunload',e=>{if(locked){e.preventDefault();e.returnValue=''}});
+const crcTable=Uint32Array.from({length:256},(_,n)=>{let v=n;for(let i=0;i<8;i++)v=(v&1)?(v>>>1)^0xedb88320:v>>>1;return v>>>0});
+function crc32(data){let crc=0xffffffff;for(let k=0;k<data.length;k++)crc=(crc>>>8)^crcTable[(crc^data[k])&255];return (crc^0xffffffff)>>>0}
+async function archive(files){
+ const chunks=[],central=[],encoder=new TextEncoder(),now=new Date();
+ const time=(now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1),day=((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate();
+ let offset=0,centralSize=0;
+ function header(size){const arr=new Uint8Array(size),view=new DataView(arr.buffer);return {arr,u16:(pos,n)=>view.setUint16(pos,n,true),u32:(pos,n)=>view.setUint32(pos,n,true)}}
+ if(files.length>65535)throw new Error('size');
+ for(const file of files){
+  const name=encoder.encode(file.name),size=file.blob.size;
+  if(offset+size+30+name.length>0xffffffff)throw new Error('size');
+  const crc=crc32(new Uint8Array(await file.blob.arrayBuffer())),local=header(30),dir=header(46);
+  local.u32(0,0x04034b50);dir.u32(0,0x02014b50);dir.u16(4,20);
+  for(const [h,b] of [[local,4],[dir,6]]){
+   h.u16(b,20);h.u16(b+2,0x800);h.u16(b+4,0);h.u16(b+6,time);h.u16(b+8,day);h.u32(b+10,crc);h.u32(b+14,size);h.u32(b+18,size);h.u16(b+22,name.length)
+  }
+  dir.u32(42,offset);chunks.push(local.arr,name,file.blob);central.push(dir.arr,name);offset+=30+name.length+size;centralSize+=46+name.length;
+ }
+ const end=header(22);end.u32(0,0x06054b50);end.u16(8,files.length);end.u16(10,files.length);end.u32(12,centralSize);end.u32(16,offset);
+ return new Blob([...chunks,...central,end.arr],{type:'application/zip'});
+}
+function extension(blob){
+ const fromName=blob.name?.match(/\.(m4a|mp3|wav|webm|ogg|aac|flac|caf|opus)$/i)?.[1];
+ if(fromName)return fromName.toLowerCase();
+ return ({'audio/mp4':'m4a','audio/x-m4a':'m4a','audio/mpeg':'mp3','audio/aac':'aac','audio/ogg':'ogg','audio/wav':'wav','audio/x-wav':'wav','audio/flac':'flac','audio/webm':'webm'})[blob.type.split(';')[0]]||'audio';
+}
+$('zip').onclick=async()=>{
+ if(!clips.size||locked||exporting)return;
+ exporting=true;progress();$('zip').querySelector('span').textContent='Préparation du ZIP…';
+ try{
+  const files=[],index=[];
+  items.forEach(p=>{const blob=clips.get(p.id);if(!blob)return;const name=p.id+'.'+extension(blob);files.push({name,blob});index.push({...p,file:name})});
+  files.push({name:'prises.json',blob:new Blob([JSON.stringify(index,null,2)],{type:'application/json'})});
+  const result=await archive(files),url=URL.createObjectURL(result),link=document.createElement('a');
+  link.href=url;link.download='hebreu-infinitif-prises.zip';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),90000);
+ }catch{tell('Le ZIP n’a pas pu être créé. Tes prises sont toujours disponibles dans cette page.','notice')}
+ finally{exporting=false;progress();$('zip').querySelector('span').textContent='Télécharger les prises (.zip)'}
+};
+async function init(){
+ if(!items.length){tell('Le texte n’a pas pu être chargé. Actualise la page.','notice');$('solo').hidden=true;document.querySelector('.summary').hidden=true;return}
+ groupsAndList();hold(true);await loadDB();hold(false);
+ const wanted=items.findIndex(p=>p.id===location.hash.slice(1));const firstMissing=items.findIndex(p=>!clips.has(p.id));
+ go(wanted>=0?wanted:Math.max(0,firstMissing));
+ if(location.hash==='#liste')showList(true);
+}
+init();
+</script>
+</body>
+</html>

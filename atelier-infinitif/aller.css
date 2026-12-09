@@ -1,0 +1,16 @@
+.aller-zoom{margin-top:20px}
+.aller-modeles,.aller-exemples{gap:12px}
+.aller-modele{display:grid;grid-template-columns:minmax(0,1fr) auto 24px minmax(84px,1fr);align-items:center;text-align:center;gap:12px;padding:12px 16px;background:var(--soft);border-radius:14px}
+.aller-modele strong{text-align:left}
+.aller-modele svg{color:var(--sub)}
+.aller-modele .he{font-size:2.1rem;line-height:1.15}
+.aller-modele .phon,.aller-exemple .phon{display:block}
+.aller-absente{text-decoration:line-through 2px var(--blue);text-decoration-skip-ink:none}
+.aller-ecoute{border-top:1px solid var(--line);padding-top:16px}
+.aller-ecoute .seg .he{font-size:1.35rem}
+.aller-exemple{text-align:center;min-width:0}
+.aller-exemple .row{gap:8px}
+.aller-exemple .he{font-size:clamp(1.6rem,2.4vw,2rem)}
+.aller-exemple p{margin-top:3px}
+@media(max-width:790px){.aller-modele{grid-template-columns:minmax(70px,1fr) 1fr 24px 1fr}.aller-exemples{gap:18px}}
+@media(max-width:500px){.aller-modele{gap:6px;padding:10px;grid-template-columns:minmax(68px,1fr) auto 20px minmax(72px,1fr)}.aller-modele .he{font-size:1.8rem}.aller-modele .phon{font-size:.87rem}.aller-ecoute .seg{flex-grow:1}.aller-exemple .he{font-size:1.52rem}}
