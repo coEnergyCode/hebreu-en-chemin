@@ -4,27 +4,27 @@ window.LESSON = {
     {
       "number": 1,
       "title": "premierCoursHebreu.pdf",
-      "url": "https://drive.google.com/file/d/1k7dn8ZC5-9pEuSYiexK318qTxN-jX8Gv/view?usp=drivesdk"
+      "url": "../documents/premier-cours-hebreu.pdf"
     },
     {
       "number": 2,
       "title": "deuxiemeCoursHebreu.pdf",
-      "url": "https://drive.google.com/file/d/1IMKKlik5BZVUJCd_cXHjccebVEQ3XP8R/view?usp=drivesdk"
+      "url": "../documents/deuxieme-cours-hebreu.pdf"
     },
     {
       "number": 3,
       "title": "troisiemeCoursHebreu.pdf",
-      "url": "https://drive.google.com/file/d/14p0wx3k7h71udXQfq5ZvuaHj_W3IdG8N/view?usp=drivesdk"
+      "url": "../documents/troisieme-cours-hebreu.pdf"
     },
     {
       "number": 4,
       "title": "quatriemeCoursHebreu.pdf",
-      "url": "https://drive.google.com/file/d/1-cyP4sZFiQSIKRSBr49CMVBUNBqkJiZY/view?usp=drivesdk"
+      "url": "../documents/quatrieme-cours-hebreu.pdf"
     },
     {
       "number": 5,
       "title": "cinquiemeCoursHebreu.pdf",
-      "url": "https://drive.google.com/file/d/1NBROzDT-mcjzVUI2vCbRa34r8mH9mCRc/view?usp=drivesdk"
+      "url": "../documents/cinquieme-cours-hebreu.pdf"
     }
   ],
   "complements": {
